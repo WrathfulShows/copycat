@@ -2,6 +2,19 @@ import { expect, test, type Page } from '@playwright/test';
 
 const PRODUCT = '/catalog/injection-tapes/signature-injection-tape-in-extensions';
 
+// Checkout and keyboard tests run as a returning visitor: the cookie banner is
+// covered by its own suite, and dismissing it here removes layout shift under
+// the pointer while pages hydrate.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem('copycat-cookie-consent', 'essential');
+    } catch {
+      // Storage unavailable: the banner still appears, nothing else changes.
+    }
+  });
+});
+
 async function addTapeToBag(page: Page, shade: string, length: string) {
   await page.goto(PRODUCT);
   await page.getByRole('button', { name: `Select shade: ${shade}`, exact: true }).click();

@@ -11,7 +11,7 @@ Working: home page, catalogue with department/category/curl filters, category an
 - **Sandbox Dojo keys are not set.** Checkout refuses with a clear message and an email fallback. Locally you can set `PAYMENT_PROVIDER=mock` to exercise the order state machine on a labelled mock page.
 - **Production needs a migrated database.** Orders persist to Postgres when `DATABASE_URL` is set (Neon or a Neon-compatible HTTP endpoint); without it production checkout refuses rather than use the in-memory dev store. Apply `migrations/001_orders.sql` first.
 - Emails log instead of sending until `RESEND_API_KEY` is set.
-- No analytics or cookie consent yet.
+- Cookie consent and analytics loading are built; with no `NEXT_PUBLIC_GA_MEASUREMENT_ID` set, no third-party script loads at all.
 - Legal pages (privacy, terms) and company details are pre-launch drafts that need owner review.
 - Lash tray images are illustrative SVG artwork, not photographs of the physical trays.
 
@@ -71,7 +71,7 @@ Checkout is real infrastructure but not live until sandbox keys are configured: 
 - [ ] Real product photography and confirmed prices/stock from the owner.
 - [ ] Policy pages reviewed by the owner (company name, VAT number, address, support contact).
 - [ ] Confirm GBP: no sterling prices exist yet, so EUR only.
-- [ ] Analytics IDs, loaded only after cookie consent.
+- [ ] `NEXT_PUBLIC_GA_MEASUREMENT_ID` (GA4). Analytics loads only after a visitor accepts; the purchase event fires only on a webhook-confirmed paid order.
 - [ ] Build, preflight, vitest and Playwright all green.
 - [ ] Deploy target decided (Netlify or Cloudflare via OpenNext); never deploy without approval.
 

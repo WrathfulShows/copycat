@@ -141,6 +141,11 @@
     @apply font-display text-4xl md:text-5xl font-light leading-tight text-ash-900;
   }
 
+  /* Keyboard skip link: hidden until focused */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-ash-900 focus:bg-ivory focus:px-4 focus:py-2 focus:font-body focus:text-xs focus:uppercase focus:tracking-widest focus:text-ash-900;
+  }
+
   /* Cart / badge */
   .cart-badge {
     @apply absolute -top-1.5 -right-1.5 w-4 h-4 bg-mocha-500 text-white text-[9px] rounded-full flex items-center justify-center font-body font-medium;

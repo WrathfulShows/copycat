@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ShoppingBag, Menu, X, User } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -25,7 +25,17 @@ const NAV_LINKS = [
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const { itemCount, openCart } = useCart();
+  const { itemCount, isOpen: cartOpen, openCart } = useCart();
+
+  // Escape closes the mobile menu, matching the desktop expectations.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   return (
     <>
@@ -105,6 +115,9 @@ export default function Header() {
                 className="relative p-2 text-ash-600 transition-colors hover:text-ash-900"
                 onClick={openCart}
                 aria-label={`Bag (${itemCount} item${itemCount !== 1 ? 's' : ''})`}
+                aria-expanded={cartOpen}
+                aria-controls="cart-drawer"
+                aria-haspopup="dialog"
               >
                 <ShoppingBag size={18} />
                 {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}

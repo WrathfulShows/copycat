@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CookieSettingsButton from '@/components/consent/CookieSettingsButton';
 import { Instagram, Facebook, Mail, Phone } from 'lucide-react';
 import { categories } from '@/data/products';
 
@@ -103,9 +104,12 @@ export default function Footer() {
         <p className="font-body text-xs tracking-wide text-ash-600">
           &copy; {new Date().getFullYear()} CopyCat Hair Extensions. All rights reserved.
         </p>
-        <p className="font-body text-xs uppercase tracking-widest text-ash-700">
-          Professional Trade Only
-        </p>
+        <div className="flex items-center gap-4">
+          <CookieSettingsButton />
+          <p className="font-body text-xs uppercase tracking-widest text-ash-700">
+            Professional Trade Only
+          </p>
+        </div>
       </div>
     </footer>
   );

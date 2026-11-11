@@ -23,19 +23,55 @@ export default function CartDrawer() {
   } = useCart();
 
   const drawerRef = useRef<HTMLDivElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
-  // Close on Escape
+  // Escape closes, Tab stays inside the drawer, and focus returns to the trigger.
   useEffect(() => {
+    if (!isOpen) return;
+
+    previouslyFocused.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const focusables = () =>
+      Array.from(
+        drawerRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      );
+
+    focusables()[0]?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeCart();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCart();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const nodes = focusables();
+      if (nodes.length === 0) return;
+
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    if (isOpen) {
-      document.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
+      const previous = previouslyFocused.current;
+      if (previous?.isConnected) previous.focus();
     };
   }, [isOpen, closeCart]);
 
@@ -63,9 +99,12 @@ export default function CartDrawer() {
       {/* Drawer panel */}
       <div
         ref={drawerRef}
+        id="cart-drawer"
         role="dialog"
         aria-modal="true"
         aria-label="Shopping bag"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
         className={`fixed inset-y-0 right-0 z-50 flex flex-col w-full max-w-md bg-ivory border-l border-mocha-200 shadow-2xl transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}

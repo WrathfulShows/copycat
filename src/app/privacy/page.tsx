@@ -61,7 +61,7 @@ const SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: 'Cookies',
     paragraphs: [
-      'Essential cookies keep your basket working. Analytics and marketing cookies are only set if you accept them. You can change your choice at any time through the cookie banner or your browser settings.',
+      'Essential cookies keep your basket working. Analytics and marketing cookies are only set if you accept them. You can change your choice at any time with the \u201cCookie settings\u201d control in the footer, or through your browser settings.',
     ],
   },
 ];

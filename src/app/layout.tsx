@@ -5,6 +5,9 @@ import Header from '@/components/ui/Header';
 import Footer from '@/components/ui/Footer';
 import { CartProvider } from '@/context/CartContext';
 import CartDrawer from '@/components/cart/CartDrawer';
+import ConsentProvider from '@/components/consent/ConsentProvider';
+import CookieBanner from '@/components/consent/CookieBanner';
+import Analytics from '@/components/analytics/Analytics';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -72,12 +75,21 @@ export default function RootLayout({
       className={`${cormorant.variable} ${jost.variable}`}
     >
       <body className="flex flex-col min-h-screen">
-        <CartProvider>
-          <Header />
-          <CartDrawer />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </CartProvider>
+        <ConsentProvider>
+          <CartProvider>
+            <a href="#main-content" className="skip-link">
+              Skip to content
+            </a>
+            <Header />
+            <CartDrawer />
+            <main id="main-content" tabIndex={-1} className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <CookieBanner />
+            <Analytics />
+          </CartProvider>
+        </ConsentProvider>
       </body>
     </html>
   );

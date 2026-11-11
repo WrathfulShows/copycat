@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, XCircle } from 'lucide-react';
 import { getOrderStore } from '@/lib/orders';
 import { formatPrice } from '@/data/products';
 import OrderStatusWatcher from '@/components/checkout/OrderStatusWatcher';
+import PurchaseEvent from '@/components/analytics/PurchaseEvent';
 
 export const metadata: Metadata = {
   title: 'Order status',
@@ -96,6 +97,19 @@ export default async function CheckoutSuccessPage({
         </p>
 
         <OrderStatusWatcher orderId={order.id} token={order.token} status={order.status} />
+
+        {paid && (
+          <PurchaseEvent
+            orderId={order.id}
+            total={order.total}
+            items={order.lines.map((line) => ({
+              id: line.productId,
+              name: line.name,
+              quantity: line.quantity,
+              price: line.unitPrice,
+            }))}
+          />
+        )}
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/catalog" className="btn-primary">

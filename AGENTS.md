@@ -24,6 +24,7 @@
 - Fail closed: missing provider config must refuse checkout, never fall back to a simulated "approved" state.
 - Simulated/mock payments are dev-only, clearly labelled, and must be impossible in production.
 - Emails, pixels (`purchase`) and cart-clearing happen only after a confirmed `paid` status.
+- Consent: no non-essential script before opt-in. Analytics loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set AND the visitor chose "Accept all"; the footer reopens the banner. Purchase events are deduplicated per order.
 - Order, customer and provider secrets never reach the client bundle.
 
 ## Payments (Dojo)
