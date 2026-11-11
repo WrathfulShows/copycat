@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ─────────────────────────────────────────── */
+:root {
+  --bg-primary:     #FAF7F2;      /* ivory */
+  --bg-secondary:   #F2EBE0;      /* ivory-dark */
+  --text-primary:   #272726;      /* ash-900 */
+  --text-secondary: #4E4E4B;      /* ash-700 */
+  --text-muted:     #9C9C94;      /* ash-400 */
+  --accent-warm:    #AD7E50;      /* mocha-500 */
+  --accent-gold:    #C4A040;      /* gold */
+  --accent-bronze:  #8B6914;      /* bronze */
+  --border-light:   #E8D6C4;      /* mocha-200 */
+  --border-mid:     #D6BA9A;      /* mocha-300 */
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+@layer base {
+  html {
+    @apply scroll-smooth;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory text-ash-900 font-body;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background-color: var(--accent-warm);
+    color: #fff;
+  }
+}
+
+/* ─── Components ─────────────────────────────────────────────── */
+@layer components {
+  /* Announcement bar */
+  .announcement-bar {
+    @apply bg-ash-900 text-ivory text-xs tracking-widest2 py-2 text-center font-body font-light uppercase;
+  }
+
+  /* Header */
+  .site-header {
+    @apply bg-ivory border-b border-mocha-200 sticky top-0 z-50;
+    backdrop-filter: saturate(1.4) blur(8px);
+    background-color: rgba(250, 247, 242, 0.92);
+  }
+
+  .header-logo {
+    @apply font-display text-2xl tracking-widest font-semibold text-ash-900;
+    letter-spacing: 0.15em;
+  }
+
+  .header-logo span {
+    color: var(--accent-warm);
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply font-body text-xs tracking-widest2 uppercase text-ash-700 transition-colors duration-200;
+  }
+  .nav-link:hover {
+    color: var(--accent-warm);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-ash-900 text-ivory text-xs tracking-widest2 uppercase font-body font-medium px-8 py-3.5 transition-all duration-300;
+  }
+  .btn-primary:hover {
+    @apply bg-mocha-700;
+  }
+
+  .btn-secondary {
+    @apply border border-ash-900 text-ash-900 text-xs tracking-widest2 uppercase font-body font-medium px-8 py-3.5 transition-all duration-300;
+  }
+  .btn-secondary:hover {
+    @apply bg-ash-900 text-ivory;
+  }
+
+  .btn-ghost {
+    @apply text-ash-700 text-xs tracking-widest2 uppercase font-body font-medium px-4 py-2 transition-colors duration-200;
+  }
+  .btn-ghost:hover {
+    color: var(--accent-warm);
+  }
+
+  /* Section headings */
+  .section-eyebrow {
+    @apply text-xs tracking-widest3 uppercase font-body font-medium;
+    color: var(--accent-warm);
+  }
+
+  .section-heading {
+    @apply font-display text-4xl md:text-5xl font-light leading-tight text-ash-900;
+  }
+
+  /* Product card */
+  .product-card {
+    @apply bg-white group relative cursor-pointer;
+  }
+
+  .product-card-image {
+    @apply overflow-hidden aspect-[3/4] bg-ivory-dark;
+  }
+
+  .product-card-image img {
+    @apply w-full h-full object-cover transition-transform duration-700 ease-out;
+  }
+  .product-card:hover .product-card-image img {
+    @apply scale-105;
+  }
+
+  /* Cart / badge */
+  .cart-badge {
+    @apply absolute -top-1.5 -right-1.5 w-4 h-4 bg-mocha-500 text-white text-[9px] rounded-full flex items-center justify-center font-body font-medium;
+  }
+
+  /* Footer */
+  .site-footer {
+    @apply bg-ash-900 text-ash-300;
+  }
+
+  .footer-heading {
+    @apply text-ivory text-xs tracking-widest2 uppercase font-body font-medium mb-4;
+  }
+
+  .footer-link {
+    @apply text-ash-400 text-sm font-body hover:text-ivory transition-colors duration-200;
+  }
+
+  /* Divider */
+  .ornament-divider {
+    @apply flex items-center gap-4 my-8;
+  }
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-mocha-200;
+  }
+}

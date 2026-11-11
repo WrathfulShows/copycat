@@ -1,38 +1,36 @@
-# Copycat Hair Extensions
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Human hair extensions (keratin bonds, sew-ins, tapes, micro beads, nano beads in 17" and 22" with 14 shades) and lashes (fairy, russian, classic in 5C, 5D, 6C, 6D). Next.js App Router + TypeScript + Tailwind, Node 22. Colours: white, black, orange (black text on orange buttons).
+## Getting Started
 
-## Run
+First, run the development server:
 
 ```bash
-npm install
-cp .env.example .env   # then edit values; never commit .env
-npm run dev            # mock payments, in-memory orders
-npm run build          # runs preflight first, then next build
-npm test               # vitest unit tests
-npx playwright test    # e2e (mock purchase + commerce), mobile + desktop
-npm run build:worker   # Cloudflare Worker bundle (OpenNext, local only)
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Go-live checklist
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-- [ ] Point `NEXT_PUBLIC_SITE_URL` at the real domain (this flips preflight into launch mode).
-- [ ] `PAYMENT_PROVIDER=stripe` (or `dojo`). Mock returns 503 in production.
-- [ ] Stripe: `STRIPE_SECRET_KEY=sk_test_…` + `STRIPE_WEBHOOK_SECRET=…`; register `…/api/webhooks/stripe`. Only `sk_test_` keys accepted.
-- [ ] Dojo: `DOJO_SECRET_KEY=…` + `DOJO_WEBHOOK_SECRET=…`; subscribe `…/api/webhooks/dojo` to `payment_intent.status_updated`.
-- [ ] `DATABASE_URL=…` (Neon/Postgres). Apply `migrations/001_orders.sql`. Without it, orders stay in memory and vanish on restart.
-- [ ] `RESEND_API_KEY=…`, `RESEND_FROM=…` (your sending domain), `OWNER_EMAIL=…` (new-order + contact mail). Without them, emails only log.
-- [ ] Analytics IDs (`NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_ADS_ID`, `NEXT_PUBLIC_META_PIXEL_ID`) — optional; pixels load only after cookie consent, purchase fires only on webhook-confirmed `paid`.
-- [ ] Confirm with the owner: company details in Terms, VAT treatment (prices currently shown VAT-inclusive), GB duty handling, support email, discount code/expiry/limit in `lib/config.ts`, stock numbers in `lib/catalog.ts`.
-- [ ] `PREFLIGHT` must pass: `npm run build` on the launch domain fails on mock provider, missing env, missing policy pages, or incomplete catalog variants.
-- [ ] Deploy target: Netlify (`netlify.toml` provided — run `netlify link` then `netlify deploy`, needs owner approval) or Cloudflare Workers (`npm run build:worker`, `wrangler.jsonc` provided).
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## What you must supply (nothing real is in this repo)
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-`DATABASE_URL`, `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` **or** `DOJO_SECRET_KEY`/`DOJO_WEBHOOK_SECRET`, `RESEND_API_KEY`, `RESEND_FROM`, `OWNER_EMAIL`, analytics IDs, company/VAT details. I will not push, deploy, or use real keys without your explicit go-ahead.
+## Learn More
 
-## Accepted risks / notes
+To learn more about Next.js, take a look at the following resources:
 
-- `npm audit` shows 9 high-severity findings, all transitive build-tooling deps of `@opennextjs` (glob via `@node-minify`); fixable only with breaking `--force` downgrades, so left pinned. None ship to the browser.
-- Rate limiting is in-memory per isolate (fine on Node/Netlify; approximate on Workers).
-- Netlify local validation is `netlify build --dry` + passing `next build`; a real `netlify build` needs a linked site (owner step).
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
