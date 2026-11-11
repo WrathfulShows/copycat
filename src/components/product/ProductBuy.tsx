@@ -89,7 +89,7 @@ export default function ProductBuy({ product }: ProductBuyProps) {
             src={images[safeActive]}
             alt={`${product.name}${shadeName ? ` in ${shadeName}` : ''}`}
             fill
-            priority
+            loading="eager"
             sizes="(min-width: 1024px) 45vw, 100vw"
             className={isLash ? 'object-contain p-10' : 'object-cover'}
           />
@@ -111,6 +111,7 @@ export default function ProductBuy({ product }: ProductBuyProps) {
                   src={src}
                   alt=""
                   fill
+                  loading="eager"
                   sizes="64px"
                   className={isLash || index === 1 ? 'object-contain p-1' : 'object-cover'}
                 />

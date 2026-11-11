@@ -9,7 +9,7 @@ Working: home page, catalogue with department/category/curl filters, category an
 **Not working yet — do not take this live:**
 
 - **Sandbox Dojo keys are not set.** Checkout refuses with a clear message and an email fallback. Locally you can set `PAYMENT_PROVIDER=mock` to exercise the order state machine on a labelled mock page.
-- **Order storage is in-memory.** Production checkout refuses to run until a durable Postgres store is implemented, even if `DATABASE_URL` is set.
+- **Production needs a migrated database.** Orders persist to Postgres when `DATABASE_URL` is set (Neon or a Neon-compatible HTTP endpoint); without it production checkout refuses rather than use the in-memory dev store. Apply `migrations/001_orders.sql` first.
 - Emails log instead of sending until `RESEND_API_KEY` is set.
 - No analytics or cookie consent yet.
 - Legal pages (privacy, terms) and company details are pre-launch drafts that need owner review.
@@ -26,6 +26,23 @@ npm run dev                  # http://localhost:3000
 npm run build
 ```
 
+## Test
+
+```bash
+npm run test          # vitest: pricing, orders, webhook signatures, provider selection
+npm run test:e2e      # Playwright: catalogue → checkout → paid confirmation (desktop + mobile)
+npm run preflight     # typecheck + lint + unit tests
+```
+
+The first Playwright run needs browsers: `npx playwright install chromium`. E2E uses a dev server on port 3100 with `PAYMENT_PROVIDER=mock`; it never touches Dojo.
+
+The Postgres store has a contract test that only runs when a migrated database is available:
+
+```bash
+DATABASE_URL="postgres://…" npm run db:migrate
+DATABASE_URL="postgres://…" npm run test
+```
+
 ## Layout
 
 ```
@@ -40,12 +57,15 @@ public/             product imagery
 
 See `.env.example`. Provider secrets are server-only. Anything the browser needs must be `NEXT_PUBLIC_*` and contain no secrets.
 
-Nothing is simulated: checkout does not take payment. It sends the order to the trade team by email until hosted Dojo checkout is connected with sandbox keys.
+Checkout is real infrastructure but not live until sandbox keys are configured: with no provider, checkout refuses and offers an email fallback. `PAYMENT_PROVIDER=mock` is a local-only harness and 404s in production.
+
+`DATABASE_URL` must speak the Neon serverless HTTP protocol (Neon, or a compatible proxy) because orders go through `@neondatabase/serverless`.
 
 ## Go-live checklist
 
 - [ ] `DOJO_SECRET_KEY` + `DOJO_WEBHOOK_SECRET` (sandbox first, live only with owner approval); register the webhook for `payment_intent.status_updated`.
-- [ ] Replace the in-memory order store with Postgres (`DATABASE_URL`) and a schema; production checkout refuses until then.
+- [x] Durable order storage (`migrations/001_orders.sql`); production checkout refuses without `DATABASE_URL`.
+- [ ] Provision the production database and apply the migration; run the Postgres contract test against it.
 - [ ] Test a sandbox card end to end and confirm the success page settles only on the webhook.
 - [ ] `RESEND_API_KEY`, `RESEND_FROM`, `OWNER_EMAIL` for order + contact email.
 - [ ] Real product photography and confirmed prices/stock from the owner.
