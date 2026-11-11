@@ -1,510 +1,275 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { useCart } from '@/context/CartContext';
-import { ShoppingBag, AlertCircle, CheckCircle2, Loader2, Lock, ArrowLeft, ShieldCheck, CreditCard } from 'lucide-react';
+import React, { useState } from 'react';
 import Link from 'next/link';
+import { useCart } from '@/context/CartContext';
+import { ArrowLeft, Mail, ShoppingBag, Truck, Info } from 'lucide-react';
+import { formatPrice } from '@/data/products';
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-type CheckoutStatus =
-  | 'idle'
-  | 'creating_intent'
-  | 'ready'
-  | 'processing'
-  | 'success'
-  | 'error';
-
-interface PaymentIntentResponse {
-  id: string;
-  clientSecret: string;
-  status: string;
-  mode?: string;
-}
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-function formatMinorCurrency(minor: number, currency: 'GBP' | 'EUR'): string {
-  return new Intl.NumberFormat(currency === 'EUR' ? 'en-IE' : 'en-GB', {
-    style: 'currency',
-    currency,
-  }).format(minor / 100);
-}
-
-// ---------------------------------------------------------------------------
-// Order Summary component
-// ---------------------------------------------------------------------------
-
-function OrderSummary() {
-  const { items, subtotalMinor, subtotalFormatted, currency } = useCart();
-
-  // Free shipping over €150 / £150
-  const freeShippingThreshold = 15000; // in minor units
-  const shipping = subtotalMinor >= freeShippingThreshold || items.length === 0 ? 0 : 750;
-  const total = subtotalMinor + shipping;
-
-  return (
-    <div className="bg-ivory border border-mocha-200 p-6 md:p-8 space-y-6">
-      <div className="border-b border-mocha-200 pb-4">
-        <h3 className="font-display text-xl tracking-wider text-ash-900 uppercase">
-          Order Summary
-        </h3>
-        <p className="text-xs text-ash-500 font-body uppercase tracking-widest2 mt-1">
-          {items.reduce((acc, i) => acc + i.quantity, 0)} Items Selected
-        </p>
-      </div>
-
-      {/* Items */}
-      <ul className="space-y-4 max-h-80 overflow-y-auto pr-1 divide-y divide-mocha-200/50">
-        {items.map((item) => (
-          <li key={item.id} className="pt-3 first:pt-0 flex justify-between gap-4 text-sm">
-            <div className="flex-1 min-w-0">
-              <span className="font-display font-medium text-ash-900 text-base truncate block">
-                {item.name}
-              </span>
-              {(item.shade || item.length || item.curl) && (
-                <span className="text-ash-500 text-xs font-body block mt-0.5 tracking-wide">
-                  {[item.shade, item.length, item.curl].filter(Boolean).join(' · ')}
-                </span>
-              )}
-              <span className="text-ash-400 text-xs font-body">Qty: {item.quantity}</span>
-            </div>
-            <span className="text-ash-900 font-medium font-body flex-shrink-0">
-              {formatMinorCurrency(item.price * item.quantity, item.currency)}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {/* Totals */}
-      <div className="border-t border-mocha-200 pt-5 space-y-3">
-        <div className="flex justify-between text-xs tracking-widest uppercase font-body text-ash-600">
-          <span>Subtotal</span>
-          <span>{subtotalFormatted}</span>
-        </div>
-        <div className="flex justify-between text-xs tracking-widest uppercase font-body text-ash-600">
-          <span>Delivery</span>
-          <span>
-            {shipping === 0 ? (
-              <span className="text-emerald-700 font-medium">Complimentary Trade Delivery</span>
-            ) : (
-              formatMinorCurrency(shipping, currency)
-            )}
-          </span>
-        </div>
-        <div className="flex justify-between items-baseline pt-4 border-t border-mocha-200">
-          <span className="font-display text-lg uppercase tracking-wider text-ash-900">Total</span>
-          <span className="font-display text-2xl font-semibold text-ash-900">
-            {formatMinorCurrency(total, currency)}
-          </span>
-        </div>
-      </div>
-
-      {/* Trade note */}
-      <div className="bg-white/80 p-3.5 border border-mocha-200 rounded text-[11px] text-ash-600 font-body leading-relaxed">
-        VAT itemised on invoice. Wholesale trade order handled in verified salon partnership terms.
-      </div>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Payment Form (Simulated & Dojo Integrated UI)
-// ---------------------------------------------------------------------------
-
-function PaymentForm({
-  onSuccess,
-  onError,
-  disabled,
-}: {
-  onSuccess: () => void;
-  onError: (msg: string) => void;
-  disabled: boolean;
-}) {
-  const [cardNumber, setCardNumber] = useState('4111 1111 1111 1111');
-  const [expiry, setExpiry] = useState('12/26');
-  const [cvv, setCvv] = useState('123');
-  const [name, setName] = useState('Salon Pro Partner');
-  const [email, setEmail] = useState('salon@copycathair.com');
-  const [processing, setProcessing] = useState(false);
-
-  const isSandbox =
-    process.env.NEXT_PUBLIC_DOJO_SANDBOX_MODE === 'true' ||
-    typeof window !== 'undefined';
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim()) {
-      onError('Please fill in cardholder name and trade email.');
-      return;
-    }
-    setProcessing(true);
-    // Simulate real Dojo 3DS / Payment processing
-    await new Promise((r) => setTimeout(r, 1200));
-    setProcessing(false);
-
-    const digits = cardNumber.replace(/\s/g, '');
-    if (digits.endsWith('0002')) {
-      onError('Card declined: Insufficient funds or test card error simulation.');
-    } else {
-      onSuccess();
-    }
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      {isSandbox && (
-        <div className="bg-amber-50/90 border border-amber-300/80 rounded p-4 text-xs text-amber-900 flex items-start gap-3">
-          <AlertCircle className="w-4 h-4 flex-shrink-0 text-amber-700 mt-0.5" />
-          <div className="leading-relaxed font-body">
-            <span className="font-semibold uppercase tracking-wider block mb-0.5">Dojo Sandbox Mode</span>
-            Payment processing simulated via Dojo sandbox endpoints. Card ending in{' '}
-            <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-200">1111</code> approves;{' '}
-            card ending in <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-200">0002</code> declines.
-          </div>
-        </div>
-      )}
-
-      {/* Customer Info */}
-      <div className="space-y-4">
-        <h4 className="font-display text-sm uppercase tracking-widest text-ash-800">1. Salon & Trade Details</h4>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-body uppercase tracking-widest text-ash-600 mb-1.5">
-              Contact Email
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="salon@example.com"
-              className="w-full px-4 py-3 border border-mocha-200 bg-white text-ash-900 text-sm font-body focus:outline-none focus:ring-1 focus:ring-mocha-500"
-              required
-              disabled={disabled || processing}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-body uppercase tracking-widest text-ash-600 mb-1.5">
-              Account / Salon Name
-            </label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Studio Luxe Hair"
-              className="w-full px-4 py-3 border border-mocha-200 bg-white text-ash-900 text-sm font-body focus:outline-none focus:ring-1 focus:ring-mocha-500"
-              required
-              disabled={disabled || processing}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Dojo Card Entry */}
-      <div className="space-y-4 pt-4 border-t border-mocha-200">
-        <div className="flex items-center justify-between">
-          <h4 className="font-display text-sm uppercase tracking-widest text-ash-800">2. Dojo Card Payment</h4>
-          <span className="text-[11px] text-ash-400 font-body flex items-center gap-1">
-            <Lock className="w-3 h-3" /> 256-bit Dojo Gateway
-          </span>
-        </div>
-
-        <div className="space-y-3">
-          <div>
-            <label className="block text-xs font-body uppercase tracking-widest text-ash-600 mb-1.5">
-              Card Number
-            </label>
-            <div className="relative">
-              <input
-                type="text"
-                value={cardNumber}
-                onChange={(e) => setCardNumber(e.target.value)}
-                placeholder="4111 1111 1111 1111"
-                maxLength={19}
-                className="w-full px-4 py-3 pl-11 border border-mocha-200 bg-white text-ash-900 text-sm font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-mocha-500"
-                required
-                disabled={disabled || processing}
-              />
-              <CreditCard className="w-4 h-4 text-ash-400 absolute left-4 top-1/2 -translate-y-1/2" />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-body uppercase tracking-widest text-ash-600 mb-1.5">
-                Expiry Date
-              </label>
-              <input
-                type="text"
-                value={expiry}
-                onChange={(e) => setExpiry(e.target.value)}
-                placeholder="MM/YY"
-                maxLength={5}
-                className="w-full px-4 py-3 border border-mocha-200 bg-white text-ash-900 text-sm font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-mocha-500"
-                required
-                disabled={disabled || processing}
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-body uppercase tracking-widest text-ash-600 mb-1.5">
-                CVC / CVV
-              </label>
-              <input
-                type="text"
-                value={cvv}
-                onChange={(e) => setCvv(e.target.value)}
-                placeholder="123"
-                maxLength={4}
-                className="w-full px-4 py-3 border border-mocha-200 bg-white text-ash-900 text-sm font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-mocha-500"
-                required
-                disabled={disabled || processing}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Pay CTA */}
-      <button
-        type="submit"
-        disabled={disabled || processing}
-        className="btn-primary w-full flex items-center justify-center gap-3 py-4 text-sm font-medium tracking-widest2 uppercase cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-      >
-        {processing ? (
-          <>
-            <Loader2 className="w-4 h-4 animate-spin text-white" />
-            <span>Authorising via Dojo...</span>
-          </>
-        ) : (
-          <>
-            <ShieldCheck className="w-4 h-4" />
-            <span>Authorise & Pay Now</span>
-          </>
-        )}
-      </button>
-
-      <div className="flex items-center justify-center gap-6 pt-2 text-[11px] text-ash-500 font-body">
-        <span className="flex items-center gap-1.5">
-          <Lock className="w-3.5 h-3.5 text-mocha-500" />
-          PCI-DSS Level 1
-        </span>
-        <span className="flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-mocha-500" />
-          Dojo 3D Secure
-        </span>
-      </div>
-    </form>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Main Checkout Page
-// ---------------------------------------------------------------------------
+const FREE_SHIPPING_THRESHOLD = 15000; // minor units
+const STANDARD_SHIPPING = 750;
 
 export default function CheckoutPage() {
   const { items, subtotalMinor, currency, clearCart } = useCart();
-  const [status, setStatus] = useState<CheckoutStatus>('idle');
-  const [errorMessage, setErrorMessage] = useState<string>('');
-  const [paymentIntent, setPaymentIntent] = useState<PaymentIntentResponse | null>(null);
-  const [orderRef, setOrderRef] = useState<string>('');
+  const [name, setName] = useState('');
+  const [salon, setSalon] = useState('');
+  const [email, setEmail] = useState('');
+  const [notes, setNotes] = useState('');
+  const [sent, setSent] = useState(false);
 
-  const isEmpty = items.length === 0 && status !== 'success';
+  const shipping =
+    subtotalMinor >= FREE_SHIPPING_THRESHOLD || items.length === 0 ? 0 : STANDARD_SHIPPING;
+  const total = subtotalMinor + shipping;
+  const itemCount = items.reduce((acc, item) => acc + item.quantity, 0);
 
-  // Request payment intent on load
-  useEffect(() => {
-    if (items.length === 0 || status !== 'idle') return;
+  const orderLines = items
+    .map(
+      (item) =>
+        `- ${item.quantity} × ${item.name}` +
+        (item.shade ? ` (${item.shade})` : '') +
+        (item.length ? ` ${item.length}` : '') +
+        (item.curl ? ` ${item.curl}` : '') +
+        ` — ${formatPrice(item.price * item.quantity, item.currency)}`
+    )
+    .join('\n');
 
-    const createIntent = async () => {
-      setStatus('creating_intent');
-      try {
-        const ref = `CC-${Date.now().toString().slice(-6)}`;
-        setOrderRef(ref);
-        const res = await fetch('/api/create-payment-intent', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            amount: subtotalMinor,
-            currency,
-            reference: ref,
-            description: 'CopyCat Hair Extensions Wholesale Order',
-          }),
-        });
+  const mailBody = [
+    `Trade order request`,
+    ``,
+    `Name: ${name}`,
+    `Salon: ${salon}`,
+    `Email: ${email}`,
+    ``,
+    `Items:`,
+    orderLines,
+    ``,
+    `Subtotal: ${formatPrice(subtotalMinor, currency)}`,
+    `Shipping: ${shipping === 0 ? 'Free' : formatPrice(shipping, currency)}`,
+    `Total: ${formatPrice(total, currency)}`,
+    notes ? `\nNotes:\n${notes}` : '',
+  ].join('\n');
 
-        if (!res.ok) {
-          const data = (await res.json()) as { error?: string };
-          throw new Error(data.error ?? 'Failed to initialize Dojo payment intent');
-        }
+  const mailto = `mailto:trade@copycathair.ie?subject=${encodeURIComponent(
+    `Trade order request — ${salon || name || 'new order'}`
+  )}&body=${encodeURIComponent(mailBody)}`;
 
-        const data = (await res.json()) as PaymentIntentResponse;
-        setPaymentIntent(data);
-        setStatus('ready');
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Unable to connect to Dojo API';
-        setErrorMessage(msg);
-        setStatus('error');
-      }
-    };
-
-    createIntent();
-  }, [items.length, status, subtotalMinor, currency]);
-
-  const handlePaymentSuccess = () => {
-    clearCart();
-    setStatus('success');
-  };
-
-  const handlePaymentError = (msg: string) => {
-    setErrorMessage(msg);
-    setStatus('error');
-  };
-
-  const handleRetry = () => {
-    setErrorMessage('');
-    setStatus('idle');
-  };
-
-  // ---------------------------------------------------------------------------
-  // Empty Bag
-  // ---------------------------------------------------------------------------
-  if (isEmpty) {
+  if (items.length === 0) {
     return (
-      <div className="min-h-[70vh] bg-ivory flex flex-col items-center justify-center px-6 py-20">
-        <div className="text-center space-y-6 max-w-md">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-ivory-dark border border-mocha-200">
-            <ShoppingBag className="w-8 h-8 text-mocha-300" />
+      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-ivory px-6 py-20">
+        <div className="max-w-md space-y-6 text-center">
+          <div className="inline-flex h-20 w-20 items-center justify-center rounded-full border border-mocha-200 bg-ivory-dark">
+            <ShoppingBag className="h-8 w-8 text-mocha-300" />
           </div>
-          <h1 className="font-display text-3xl text-ash-900 font-light">Your Bag is Empty</h1>
-          <p className="text-ash-500 font-body text-sm leading-relaxed">
-            Please add your desired hair extensions and professional salon supplies before entering the secure checkout.
+          <h1 className="font-display text-3xl font-light text-ash-900">Your bag is empty</h1>
+          <p className="font-body text-sm leading-relaxed text-ash-500">
+            Add hair extensions or lash trays to your bag before sending a trade order.
           </p>
-          <Link
-            href="/"
-            className="btn-primary inline-flex items-center gap-2"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Return to Catalog</span>
+          <Link href="/catalog" className="btn-primary inline-flex items-center gap-2">
+            <ArrowLeft className="h-4 w-4" /> Browse the Catalogue
           </Link>
         </div>
       </div>
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Success
-  // ---------------------------------------------------------------------------
-  if (status === 'success') {
+  if (sent) {
     return (
-      <div className="min-h-[70vh] bg-ivory flex flex-col items-center justify-center px-6 py-20">
-        <div className="bg-white border border-mocha-200 p-8 md:p-12 text-center space-y-6 max-w-lg shadow-sm">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 mx-auto">
-            <CheckCircle2 className="w-8 h-8" />
-          </div>
-          <div>
-            <span className="text-xs uppercase tracking-widest2 font-body text-mocha-500 block mb-1">
-              Order Confirmed & Authorised
-            </span>
-            <h1 className="font-display text-3xl text-ash-900 font-medium">Thank You For Your Order</h1>
-          </div>
-          <p className="text-ash-600 font-body text-sm leading-relaxed">
-            Your trade order has been accepted. A confirmation email with your VAT invoice and tracking details has been sent.
+      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-ivory px-6 py-20">
+        <div className="max-w-lg space-y-6 border border-mocha-200 bg-white p-8 text-center md:p-12">
+          <Mail className="mx-auto h-10 w-10 text-mocha-500" />
+          <h1 className="font-display text-3xl font-light text-ash-900">Email draft opened</h1>
+          <p className="font-body text-sm leading-relaxed text-ash-600">
+            Your order details are in an email draft to our trade team. Send it and we will confirm
+            stock, delivery and a secure payment link.
           </p>
-
-          <div className="bg-ivory p-4 border border-mocha-200 space-y-1 text-xs font-mono text-ash-700 text-left">
-            <div>Order Reference: <strong className="text-ash-900">{orderRef}</strong></div>
-            {paymentIntent?.id && (
-              <div>Dojo Payment ID: <strong className="text-ash-900">{paymentIntent.id}</strong></div>
-            )}
-            <div>Payment Gateway: <strong>Dojo Payments (PCI-DSS L1)</strong></div>
+          <div className="space-y-2 border border-mocha-200 bg-ivory p-4 text-left font-mono text-xs text-ash-700">
+            {orderLines.split('\n').map((line) => (
+              <div key={line}>{line}</div>
+            ))}
+            <div className="pt-2 font-medium text-ash-900">
+              Total {formatPrice(total, currency)}
+            </div>
           </div>
-
-          <Link
-            href="/"
-            className="btn-primary inline-block w-full text-center"
-          >
-            Return to Store
-          </Link>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button onClick={clearCart} className="btn-secondary">
+              Clear Bag
+            </button>
+            <Link href="/catalog" className="btn-primary">
+              Keep Shopping
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Main checkout form
-  // ---------------------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-ivory py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Navigation Breadcrumb */}
+    <div className="min-h-screen bg-ivory px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex items-center justify-between">
           <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-body uppercase tracking-widest text-ash-600 hover:text-mocha-500 transition-colors"
+            href="/catalog"
+            className="inline-flex items-center gap-2 font-body text-xs uppercase tracking-widest text-ash-600 transition-colors hover:text-mocha-500"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5" />
             <span>Continue Shopping</span>
           </Link>
-          <span className="text-xs font-body uppercase tracking-widest2 text-ash-400">
-            Encrypted Checkout
+          <span className="font-body text-xs uppercase tracking-widest2 text-ash-400">
+            Trade order request
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left: Payment Section */}
-          <div className="lg:col-span-7 bg-white border border-mocha-200 p-6 md:p-10 shadow-sm">
-            <div className="border-b border-mocha-200 pb-5 mb-6">
-              <span className="text-xs font-body uppercase tracking-widest2 text-mocha-500 block mb-1">
-                Safe & Regulated
+        <div className="mb-8 flex items-start gap-3 border border-mocha-300 bg-white p-4 text-xs leading-relaxed text-ash-700">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-mocha-500" />
+          <div>
+            <strong className="block uppercase tracking-wider text-ash-900">
+              Card payment is not live yet
+            </strong>
+            Online card payment is being connected through a hosted provider page. This form emails
+            your order to the trade team; we reply with stock confirmation and a secure payment
+            link. We never ask for card details by email or on this site.
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          {/* Form */}
+          <div className="border border-mocha-200 bg-white p-6 shadow-sm md:p-10 lg:col-span-7">
+            <div className="mb-6 border-b border-mocha-200 pb-5">
+              <span className="mb-1 block font-body text-xs uppercase tracking-widest2 text-mocha-500">
+                Salon details
               </span>
-              <h2 className="font-display text-2xl text-ash-900 font-light">
-                Complete Your Trade Purchase
-              </h2>
+              <h1 className="font-display text-2xl font-light text-ash-900">
+                Request this trade order
+              </h1>
             </div>
 
-            {/* Status states */}
-            {status === 'creating_intent' && (
-              <div className="py-16 text-center space-y-4">
-                <Loader2 className="w-8 h-8 animate-spin text-mocha-500 mx-auto" />
-                <p className="font-body text-xs uppercase tracking-widest text-ash-500">
-                  Connecting to Dojo Payments gateway...
+            <form
+              className="space-y-5"
+              onSubmit={(event) => {
+                event.preventDefault();
+                window.location.href = mailto;
+                setSent(true);
+              }}
+            >
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <label className="block">
+                  <span className="mb-1.5 block font-body text-xs uppercase tracking-widest text-ash-600">
+                    Your name
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    className="w-full border border-mocha-200 bg-white px-4 py-3 font-body text-sm text-ash-900 focus:border-ash-900 focus:outline-none"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block font-body text-xs uppercase tracking-widest text-ash-600">
+                    Salon / business
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    value={salon}
+                    onChange={(event) => setSalon(event.target.value)}
+                    className="w-full border border-mocha-200 bg-white px-4 py-3 font-body text-sm text-ash-900 focus:border-ash-900 focus:outline-none"
+                  />
+                </label>
+              </div>
+
+              <label className="block">
+                <span className="mb-1.5 block font-body text-xs uppercase tracking-widest text-ash-600">
+                  Contact email
+                </span>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="w-full border border-mocha-200 bg-white px-4 py-3 font-body text-sm text-ash-900 focus:border-ash-900 focus:outline-none"
+                />
+              </label>
+
+              <label className="block">
+                <span className="mb-1.5 block font-body text-xs uppercase tracking-widest text-ash-600">
+                  Delivery notes (optional)
+                </span>
+                <textarea
+                  rows={3}
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
+                  className="w-full border border-mocha-200 bg-white px-4 py-3 font-body text-sm text-ash-900 focus:border-ash-900 focus:outline-none"
+                />
+              </label>
+
+              <button type="submit" className="btn-primary flex w-full items-center justify-center gap-2 py-4">
+                <Mail className="h-4 w-4" />
+                Email Order Request
+              </button>
+
+              <p className="text-center font-body text-[11px] leading-relaxed text-ash-500">
+                No card details are collected here. Payment is taken on the provider&apos;s hosted
+                page once your order is confirmed.
+              </p>
+            </form>
+          </div>
+
+          {/* Summary */}
+          <aside className="space-y-6 lg:col-span-5">
+            <div className="border border-mocha-200 bg-white p-6 md:p-8">
+              <div className="border-b border-mocha-200 pb-4">
+                <h2 className="font-display text-xl uppercase tracking-wider text-ash-900">
+                  Order Summary
+                </h2>
+                <p className="mt-1 font-body text-xs uppercase tracking-widest2 text-ash-500">
+                  {itemCount} {itemCount === 1 ? 'item' : 'items'}
                 </p>
               </div>
-            )}
 
-            {status === 'error' && (
-              <div className="space-y-4">
-                <div className="bg-red-50 border border-red-200 p-4 text-xs font-body text-red-800 flex items-start gap-3">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-600 mt-0.5" />
-                  <div>
-                    <span className="font-semibold block uppercase tracking-wider mb-1">Payment Initialisation Error</span>
-                    {errorMessage}
-                  </div>
+              <ul className="divide-y divide-mocha-100 py-2">
+                {items.map((item) => (
+                  <li key={item.id} className="flex justify-between gap-4 py-3 text-sm">
+                    <div>
+                      <p className="text-ash-900">{item.name}</p>
+                      <p className="mt-0.5 text-[11px] text-ash-500">
+                        {[item.shade, item.length, item.curl].filter(Boolean).join(' · ')}
+                        {item.quantity > 1 ? ` · Qty ${item.quantity}` : ''}
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-ash-800">
+                      {formatPrice(item.price * item.quantity, item.currency)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <dl className="space-y-2 border-t border-mocha-200 pt-4 text-sm">
+                <div className="flex justify-between text-ash-600">
+                  <dt>Subtotal</dt>
+                  <dd>{formatPrice(subtotalMinor, currency)}</dd>
                 </div>
-                <button
-                  onClick={handleRetry}
-                  className="btn-secondary w-full text-center"
-                >
-                  Retry Payment Initialisation
-                </button>
-              </div>
-            )}
+                <div className="flex justify-between text-ash-600">
+                  <dt className="flex items-center gap-3">
+                    Shipping
+                    <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider text-mocha-600">
+                      <Truck className="h-3 w-3" /> 1–2 days
+                    </span>
+                  </dt>
+                  <dd>{shipping === 0 ? 'Free' : formatPrice(shipping, currency)}</dd>
+                </div>
+                <div className="flex justify-between border-t border-mocha-100 pt-3 text-base font-medium text-ash-900">
+                  <dt>Total incl. VAT</dt>
+                  <dd>{formatPrice(total, currency)}</dd>
+                </div>
+              </dl>
 
-            {status === 'ready' && (
-              <PaymentForm
-                onSuccess={handlePaymentSuccess}
-                onError={handlePaymentError}
-                disabled={false}
-              />
-            )}
-          </div>
-
-          {/* Right: Summary */}
-          <div className="lg:col-span-5">
-            <OrderSummary />
-          </div>
+              <p className="mt-4 text-[11px] leading-relaxed text-ash-500">
+                Free delivery on trade orders over €150. Totals are confirmed by the trade team
+                before payment.
+              </p>
+            </div>
+          </aside>
         </div>
       </div>
     </div>

@@ -4,14 +4,14 @@ Trade/wholesale storefront for salons and stylists: human hair extensions (injec
 
 ## Current status
 
-Working: home page, catalog with department/category/curl filters, product quick-view, cart drawer, checkout UI.
+Working: home page, catalogue with department/category/curl filters, category and product pages, cart drawer, order-request checkout.
 
 **Not working yet — do not take this live:**
 
-- Checkout is a **simulation**. It collects card details in-page and shows a fake confirmation. No money moves, no order is stored, no email is sent.
-- Most navigation targets do not exist yet (`/trade-account`, `/about`, `/faq`, `/delivery`, `/privacy`, `/terms`, `/contact`, `/catalog/<category>`).
-- Products have no real photography; images are CSS gradients.
-- No provider webhook fulfilment, no order database, no emails, no analytics, no sitemap.
+- Card payment is not connected. Checkout emails an order request; we reply with a payment link manually. **The site collects no card details at all.** Hosted Dojo checkout is the next phase and needs sandbox keys.
+- No order storage, provider webhook fulfilment, transactional email, analytics or cookie consent yet.
+- Legal pages (privacy, terms) and company details are pre-launch drafts that need owner review.
+- Lash tray images are illustrative SVG artwork, not photographs of the physical trays.
 
 The finish plan is in `AGENTS.md` and was agreed with the owner before this pass.
 
@@ -28,7 +28,6 @@ npm run build
 
 ```
 src/app/            routes (app router)
-src/app/api/        payment intent + provider webhook routes
 src/components/     catalog, cart, ui
 src/context/        cart state (localStorage)
 src/data/           products.ts = source of truth for catalog + prices
@@ -39,11 +38,11 @@ public/             product imagery
 
 See `.env.example`. Provider secrets are server-only. Anything the browser needs must be `NEXT_PUBLIC_*` and contain no secrets.
 
-Without a Dojo key the app currently runs in a simulated sandbox mode — this is a placeholder to be replaced, not a feature.
+Nothing is simulated: checkout does not take payment. It sends the order to the trade team by email until hosted Dojo checkout is connected with sandbox keys.
 
 ## Go-live checklist
 
-- [ ] Replace the simulated checkout with Dojo hosted payments; no card fields in the app.
+- [ ] Connect Dojo hosted checkout (the app already collects no card fields).
 - [ ] `DOJO_SECRET_KEY` + `DOJO_WEBHOOK_SECRET` (sandbox first, live only with owner approval).
 - [ ] `DATABASE_URL` set and `migrations/` applied; orders must survive a restart.
 - [ ] `RESEND_API_KEY`, `RESEND_FROM`, `OWNER_EMAIL` for order + contact email.
