@@ -74,15 +74,19 @@ export default function CatalogView({ initialDepartment = 'all' }: CatalogViewPr
     const finalPrice = length ? getPriceForLength(product, length) : product.basePrice;
 
     addItem({
+      productId: product.id,
       id: `${product.id}-${shade ?? 'noshade'}-${length ?? 'nolength'}-${curl ?? 'nocurl'}`,
       name: product.name,
       price: finalPrice,
-      currency: product.currency,
+      currency: 'EUR',
       quantity: 1,
       imageUrl: productImage(product, shade),
       shade: shade ? getShadeById(shade)?.name : undefined,
+      shadeId: shade ?? undefined,
       length: length ? `${length}"` : undefined,
+      lengthInches: length ?? undefined,
       curl: curl ?? undefined,
+      curlValue: curl ?? undefined,
     });
 
     openCart();

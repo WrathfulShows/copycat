@@ -6,11 +6,8 @@ import { useCart } from '@/context/CartContext';
 import Link from 'next/link';
 import Image from 'next/image';
 
-function formatMinorCurrency(minor: number, currency: 'GBP' | 'EUR'): string {
-  return new Intl.NumberFormat(currency === 'EUR' ? 'en-IE' : 'en-GB', {
-    style: 'currency',
-    currency,
-  }).format(minor / 100);
+function formatMinorCurrency(minor: number, currency: 'EUR'): string {
+  return new Intl.NumberFormat('en-IE', { style: 'currency', currency }).format(minor / 100);
 }
 
 export default function CartDrawer() {

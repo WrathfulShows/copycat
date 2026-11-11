@@ -27,13 +27,15 @@
 - Order, customer and provider secrets never reach the client bundle.
 
 ## Payments (Dojo)
-- Provider: Dojo payment intents + hosted payment link, sandbox credentials only.
-- API version and auth header format must match current Dojo docs (verify via Context7 before changing).
-- Webhook signature is `sha256=AA-BB-…` (uppercase hex, dash-separated) over the raw body. Always verify.
-- Webhook handling must be idempotent (event-claim table) and must not swallow real failures with a fake 200.
+- Provider: Dojo payment intents + hosted Checkout Page, sandbox credentials only.
+- Verified against docs.dojo.tech on 2026-11-11: `POST https://api.dojo.tech/payment-intents`, `Authorization: Basic <secret key>` (literal prefix, not base64), `Version` header (default `2026-02-27`), response `paymentLink` → `https://pay.dojo.tech/checkout/<id>`.
+- Re-verify the auth/version details before changing them; Context7 has no Dojo Payments library, so use the official docs.
+- Webhook signature is `sha256=AA-BB-…` (uppercase hex, dash-separated) over the raw body, HMAC-SHA256 with the webhook secret. Always verify with a timing-safe compare.
+- Webhook handling must be idempotent (event-claim table + release on failure) and must not swallow real failures with a fake 200.
+- `PAYMENT_PROVIDER=mock` is a local-only harness (`/checkout/mock-pay`, no card fields) that must 404 in production; production refuses checkout when no Dojo key is set.
 
 ## Orders / email / secrets
-- Orders: Postgres via `@neondatabase/serverless` when `DATABASE_URL` is set; in-memory dev fallback otherwise. Schema in `migrations/`.
+- Orders: in-memory store today, guarded by `assertPersistentStorage()` so production refuses checkout without `DATABASE_URL`. Durable Postgres via `@neondatabase/serverless` is the next step; ask before adding the dependency.
 - Email: Resend via fetch. Without a key, log only — never throw during a webhook.
 - Never read, print or commit `.env*`. `.env.example` is the only env file in git.
 

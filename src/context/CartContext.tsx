@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useReducer,
 } from 'react';
+import type { ShadeId, LengthInches, LashCurl } from '@/data/products';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -15,14 +16,19 @@ import React, {
 
 export interface CartItem {
   id: string;
+  /** Catalogue product id; checkout recomputes every price from it. */
+  productId?: string;
   name: string;
-  price: number; // minor currency units (pence/cents)
-  currency: 'GBP' | 'EUR';
+  price: number; // minor currency units (display only; server recomputes)
+  currency: 'EUR';
   quantity: number;
   imageUrl?: string;
   shade?: string;
+  shadeId?: ShadeId;
   length?: string;
+  lengthInches?: LengthInches;
   curl?: string;
+  curlValue?: LashCurl;
 }
 
 interface CartState {
@@ -53,7 +59,7 @@ interface CartContextValue extends CartState {
   subtotalMinor: number;
   /** Formatted subtotal string, e.g. "£24.99" */
   subtotalFormatted: string;
-  currency: 'GBP' | 'EUR';
+  currency: 'EUR';
 }
 
 // ---------------------------------------------------------------------------
@@ -180,19 +186,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [state.items]
   );
 
-  // Determine dominant currency (use first item's currency or default GBP)
-  const currency: 'GBP' | 'EUR' = useMemo(
-    () => (state.items[0]?.currency ?? 'GBP'),
-    [state.items]
-  );
+  // The catalogue is EUR-only until GBP pricing is agreed.
+  const currency = 'EUR' as const;
 
-  const subtotalFormatted = useMemo(() => {
-    const major = subtotalMinor / 100;
-    return new Intl.NumberFormat('en-GB', {
-      style: 'currency',
-      currency,
-    }).format(major);
-  }, [subtotalMinor, currency]);
+  const subtotalFormatted = useMemo(
+    () =>
+      new Intl.NumberFormat('en-IE', {
+        style: 'currency',
+        currency,
+      }).format(subtotalMinor / 100),
+    [subtotalMinor]
+  );
 
   const value = useMemo<CartContextValue>(
     () => ({

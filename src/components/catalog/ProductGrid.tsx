@@ -28,15 +28,19 @@ export default function ProductGrid({ products, emptyMessage }: ProductGridProps
     curl: LashCurl | null
   ) => {
     addItem({
+      productId: product.id,
       id: `${product.id}-${shade ?? 'noshade'}-${length ?? 'nolength'}-${curl ?? 'nocurl'}`,
       name: product.name,
       price: length ? getPriceForLength(product, length) : product.basePrice,
-      currency: product.currency,
+      currency: 'EUR',
       quantity: 1,
       imageUrl: productImage(product, shade),
       shade: shade ? getShadeById(shade)?.name : undefined,
+      shadeId: shade ?? undefined,
       length: length ? `${length}"` : undefined,
+      lengthInches: length ?? undefined,
       curl: curl ?? undefined,
+      curlValue: curl ?? undefined,
     });
     openCart();
   };

@@ -59,17 +59,21 @@ export default function ProductBuy({ product }: ProductBuyProps) {
 
   const handleAdd = () => {
     addItem({
+      productId: product.id,
       id: `${product.id}-${selectedShade ?? 'noshade'}-${selectedLength ?? 'nolength'}-${
         selectedCurl ?? 'nocurl'
       }`,
       name: product.name,
       price: unitPrice,
-      currency: product.currency,
+      currency: 'EUR',
       quantity,
       imageUrl: productImage(product, selectedShade),
       shade: shadeName,
+      shadeId: selectedShade ?? undefined,
       length: selectedLength ? `${selectedLength}"` : undefined,
+      lengthInches: selectedLength ?? undefined,
       curl: selectedCurl ?? undefined,
+      curlValue: selectedCurl ?? undefined,
     });
     setAdded(true);
     openCart();
