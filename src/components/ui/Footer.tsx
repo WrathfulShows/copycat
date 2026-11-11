@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton';
+import { SUPPORT_EMAIL, SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '@/lib/config';
 import { Instagram, Facebook, Mail, Phone } from 'lucide-react';
 import { categories } from '@/data/products';
 
@@ -47,16 +48,16 @@ export default function Footer() {
               </p>
               <div className="space-y-2">
                 <a
-                  href="mailto:trade@copycathair.ie"
+                  href={`mailto:${SUPPORT_EMAIL}`}
                   className="flex items-center gap-2 font-body text-sm text-ash-400 transition-colors hover:text-ivory"
                 >
-                  <Mail size={14} /> trade@copycathair.ie
+                  <Mail size={14} /> {SUPPORT_EMAIL}
                 </a>
                 <a
-                  href="tel:+35312345678"
+                  href={`tel:${SUPPORT_PHONE_TEL}`}
                   className="flex items-center gap-2 font-body text-sm text-ash-400 transition-colors hover:text-ivory"
                 >
-                  <Phone size={14} /> +353 1 234 5678
+                  <Phone size={14} /> {SUPPORT_PHONE}
                 </a>
               </div>
               <div className="flex items-center gap-4 pt-2">

@@ -32,6 +32,7 @@ npm run build
 npm run test          # vitest: pricing, orders, webhook signatures, provider selection
 npm run test:e2e      # Playwright: catalogue → checkout → paid confirmation (desktop + mobile)
 npm run preflight     # typecheck + lint + unit tests
+npm run verify        # everything: preflight + Playwright + production build
 ```
 
 The first Playwright run needs browsers: `npx playwright install chromium`. E2E uses a dev server on port 3100 with `PAYMENT_PROVIDER=mock`; it never touches Dojo.

@@ -1,5 +1,6 @@
 import type { Order } from './orders';
 import { formatPrice } from '@/data/products';
+import { SUPPORT_EMAIL } from './config';
 
 /**
  * Transactional email via Resend's HTTP API. Without an API key this logs and
@@ -74,7 +75,7 @@ export async function sendOrderConfirmation(order: Order): Promise<boolean> {
       </table>
       <p>Shipping to: ${escapeHtml(order.customer.address)}, ${escapeHtml(order.customer.country)}</p>
       <p>We dispatch from Ireland within 1–2 working days. Reply to this email with any questions.</p>
-      <p style="color:#636360;font-size:12px">CopyCat Hair Extensions · trade@copycathair.ie</p>
+      <p style="color:#636360;font-size:12px">CopyCat Hair Extensions · ${SUPPORT_EMAIL}</p>
     </div>`;
 
   return send(order.customer.email, subject, html);

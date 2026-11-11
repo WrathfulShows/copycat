@@ -8,6 +8,7 @@ import CartDrawer from '@/components/cart/CartDrawer';
 import ConsentProvider from '@/components/consent/ConsentProvider';
 import CookieBanner from '@/components/consent/CookieBanner';
 import Analytics from '@/components/analytics/Analytics';
+import { SITE_URL } from '@/lib/config';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -25,7 +26,7 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://copycathair.ie'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'CopyCat Hair Extensions — Premium Trade Supplier',
     template: '%s | CopyCat Hair Extensions',

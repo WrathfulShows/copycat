@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import PageHero from '@/components/ui/PageHero';
+import { SUPPORT_EMAIL } from '@/lib/config';
 import { shades, PALETTE_IMAGE } from '@/data/products';
 
 export const metadata: Metadata = {
@@ -97,7 +98,7 @@ export default function ColourMatchPage() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="mailto:trade@copycathair.ie?subject=Colour%20match%20request"
+                href={`mailto:${SUPPORT_EMAIL}?subject=Colour%20match%20request`}
                 className="btn-primary"
               >
                 Send a Photo for Matching

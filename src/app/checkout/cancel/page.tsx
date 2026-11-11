@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { SUPPORT_EMAIL } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Checkout cancelled',
@@ -17,7 +18,7 @@ export default function CheckoutCancelPage() {
         <h1 className="font-display text-3xl font-light text-ash-900">No payment was taken</h1>
         <p className="text-sm leading-relaxed text-ash-500">
           Your bag is still saved. Return to the catalogue when you are ready, or email
-          trade@copycathair.ie if you would rather order by invoice.
+          {SUPPORT_EMAIL} if you would rather order by invoice.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/checkout" className="btn-primary">

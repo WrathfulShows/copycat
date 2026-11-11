@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import PageHero from '@/components/ui/PageHero';
+import { SUPPORT_EMAIL, SUPPORT_PHONE, SUPPORT_PHONE_TEL } from '@/lib/config';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -12,7 +13,7 @@ export default function ContactPage() {
   const body = encodeURIComponent(
     `Name: ${name}\nSalon: ${salon}\n\n${message}`
   );
-  const mailto = `mailto:trade@copycathair.ie?subject=${subject}&body=${body}`;
+  const mailto = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
 
   return (
     <div className="min-h-screen bg-ivory">
@@ -81,7 +82,7 @@ export default function ContactPage() {
                 <button type="submit" className="btn-primary">
                   Open Email Draft
                 </button>
-                <a href="mailto:trade@copycathair.ie" className="btn-ghost">
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="btn-ghost">
                   Or email directly
                 </a>
               </div>
@@ -94,12 +95,12 @@ export default function ContactPage() {
                 Trade team
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ash-700">
-                <a href="mailto:trade@copycathair.ie" className="hover:text-mocha-600">
-                  trade@copycathair.ie
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-mocha-600">
+                  {SUPPORT_EMAIL}
                 </a>
                 <br />
-                <a href="tel:+35312345678" className="hover:text-mocha-600">
-                  +353 1 234 5678
+                <a href={`tel:${SUPPORT_PHONE_TEL}`} className="hover:text-mocha-600">
+                  {SUPPORT_PHONE}
                 </a>
               </p>
             </div>

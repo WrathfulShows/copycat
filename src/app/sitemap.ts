@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { products, categories, productSlug } from '@/data/products';
-
-const SITE_URL = 'https://copycathair.ie';
+import { SITE_URL } from '@/lib/config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

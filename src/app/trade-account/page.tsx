@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/ui/PageHero';
+import { SUPPORT_EMAIL, SUPPORT_PHONE } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Trade Account',
@@ -82,13 +83,13 @@ export default function TradeAccountPage() {
               phase. In the meantime, email us and we will set your account up manually.
             </p>
             <a
-              href="mailto:trade@copycathair.ie?subject=Trade%20account%20application"
+              href={`mailto:${SUPPORT_EMAIL}?subject=Trade%20account%20application`}
               className="btn-primary mt-6 inline-block w-full text-center"
             >
               Email the Trade Team
             </a>
             <p className="mt-4 text-xs text-ash-500">
-              trade@copycathair.ie · +353 1 234 5678
+              {SUPPORT_EMAIL} · {SUPPORT_PHONE}
             </p>
           </aside>
         </div>

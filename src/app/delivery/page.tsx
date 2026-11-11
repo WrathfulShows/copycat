@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/ui/PageHero';
+import { SUPPORT_EMAIL } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Delivery & Returns',
@@ -85,7 +86,7 @@ export default function DeliveryPage() {
         <div className="mt-12 border border-mocha-200 bg-white p-8">
           <h2 className="font-display text-xl font-light text-ash-900">Need help with an order?</h2>
           <p className="mt-2 text-sm leading-relaxed text-ash-500">
-            Email <a href="mailto:trade@copycathair.ie" className="text-mocha-600 hover:text-ash-900">trade@copycathair.ie</a>{' '}
+            Email <a href={`mailto:${SUPPORT_EMAIL}`} className="text-mocha-600 hover:text-ash-900">{SUPPORT_EMAIL}</a>{' '}
             with your order number.
           </p>
           <Link href="/contact" className="btn-secondary mt-5 inline-block">

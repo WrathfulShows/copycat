@@ -5,6 +5,7 @@ import { getOrderStore } from '@/lib/orders';
 import { formatPrice } from '@/data/products';
 import OrderStatusWatcher from '@/components/checkout/OrderStatusWatcher';
 import PurchaseEvent from '@/components/analytics/PurchaseEvent';
+import { SUPPORT_EMAIL } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Order status',
@@ -29,8 +30,8 @@ export default async function CheckoutSuccessPage({
           <XCircle className="mx-auto h-10 w-10 text-ash-400" />
           <h1 className="font-display text-3xl font-light text-ash-900">Order not found</h1>
           <p className="text-sm leading-relaxed text-ash-500">
-            This link is incomplete or has expired. If you have just paid, email trade@copycathair.ie
-            with the time of payment and we will trace it.
+            This link is incomplete or has expired. If you have just paid, email {SUPPORT_EMAIL} with
+            the time of payment and we will trace it.
           </p>
           <Link href="/catalog" className="btn-primary inline-block">
             Back to the Catalogue

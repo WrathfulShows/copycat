@@ -4,7 +4,7 @@ import { assertPersistentStorage, getOrderStore, type OrderCustomer } from '@/li
 import { activeProvider, createPaymentIntent, ProviderUnavailableError } from '@/lib/payments';
 import { DojoError } from '@/lib/payments/dojo';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
-import { isShippingCountry, SITE_URL } from '@/lib/config';
+import { isShippingCountry, SITE_URL, SUPPORT_EMAIL } from '@/lib/config';
 
 export const runtime = 'nodejs';
 
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'Card payment is not available right now. Email trade@copycathair.ie and we will send a secure payment link.',
+            `Card payment is not available right now. Email ${SUPPORT_EMAIL} and we will send a secure payment link.`,
           code: 'provider_unavailable',
         },
         { status: 503 }

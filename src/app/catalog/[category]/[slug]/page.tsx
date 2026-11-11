@@ -16,9 +16,9 @@ import {
   lengthOptions,
   type CategoryId,
 } from '@/data/products';
+import { SITE_URL } from '@/lib/config';
 import ProductBuy from '@/components/product/ProductBuy';
 
-const SITE_URL = 'https://copycathair.ie';
 
 export function generateStaticParams() {
   return products.map((product) => ({

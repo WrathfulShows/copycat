@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/ui/PageHero';
+import { SUPPORT_EMAIL } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -54,7 +55,7 @@ const SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: 'Your rights',
     paragraphs: [
-      'Under GDPR you can ask for a copy of your data, ask us to correct or delete it, object to processing, or withdraw consent for analytics or marketing. Email trade@copycathair.ie and we will respond within one month.',
+      `Under GDPR you can ask for a copy of your data, ask us to correct or delete it, object to processing, or withdraw consent for analytics or marketing. Email ${SUPPORT_EMAIL} and we will respond within one month.`,
       'If you are unhappy with our response you can complain to the Data Protection Commission (dataprotection.ie).',
     ],
   },

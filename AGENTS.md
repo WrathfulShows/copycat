@@ -46,7 +46,7 @@
 - Per-page metadata, Product JSON-LD, sitemap, robots, OG image, 404 and error pages.
 
 ## Quality gates
-- `npm run build` must pass, plus preflight, vitest and Playwright (mobile + desktop).
+- `npm run verify` must pass: typecheck, lint, vitest, Playwright (mobile + desktop) and `next build`.
 - Accessibility: keyboard reachable, focus trapped in modal/drawer, restored on close, labelled controls.
 - Before any git push, deploy, or real payment key use: ask first.
 

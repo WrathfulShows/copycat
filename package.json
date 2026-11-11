@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "preflight": "npm run typecheck && npm run lint && npm run test",
-    "db:migrate": "psql \"$DATABASE_URL\" -f migrations/001_orders.sql"
+    "db:migrate": "psql \"$DATABASE_URL\" -f migrations/001_orders.sql",
+    "verify": "npm run preflight && npm run test:e2e && npm run build"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",

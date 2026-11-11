@@ -7,6 +7,8 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || 'https://copycathair.ie';
 
 export const SUPPORT_EMAIL = 'trade@copycathair.ie';
+export const SUPPORT_PHONE = '+353 1 234 5678';
+export const SUPPORT_PHONE_TEL = '+35312345678';
 
 export const CURRENCY = 'EUR' as const;
 
