@@ -40,7 +40,7 @@ const GROUPS: { heading: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: 'How many shades are in the range?',
-        a: 'Ten working shades, from Ebony #1 through to Pure Platinum #60, including two blended references for balayage looks. Each has a reference photo in the colour match section.',
+        a: 'Ten working shades, coded #1 through #60b, including two blended references (#4-8 and #8-16). Each shade is named after its reference photo and shown in the colour match section.',
       },
       {
         q: 'Can the hair be coloured or toned?',

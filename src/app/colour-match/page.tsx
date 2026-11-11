@@ -82,8 +82,8 @@ export default function ColourMatchPage() {
               <li className="flex gap-4">
                 <span className="font-display text-xl text-mocha-500">03</span>
                 <p>
-                  Blend or root-shadow where the natural hair is darker than the ends. Balayage
-                  references are built for this.
+                  Blend or root-shadow where the natural hair is darker than the ends. The
+                  blended references (#4-8 and #8-16) are built for this.
                 </p>
               </li>
               <li className="flex gap-4">

@@ -20,16 +20,16 @@ export type CategoryId = ExtensionCategory | LashCategory;
 export type LashCurl = 'C Curl' | 'D Curl';
 
 export type ShadeId =
-  | 'ebony'
-  | 'raven'
-  | 'chocolate-brown'
-  | 'dark-brown'
-  | 'warm-auburn'
-  | 'honey-blonde'
-  | 'champagne-blonde'
-  | 'platinum'
-  | 'balayage-caramel'
-  | 'balayage-ash';
+  | '1'
+  | '1b'
+  | '2'
+  | '4'
+  | '10'
+  | '10-60'
+  | '60a'
+  | '60b'
+  | '8-16'
+  | '4-8';
 
 export interface Shade {
   id: ShadeId;
@@ -90,74 +90,74 @@ export interface Product {
 
 export const shades: Shade[] = [
   {
-    id: 'ebony',
-    name: 'Ebony #1',
+    id: '1',
+    name: '#1',
     hex: '#110b08',
     description: 'Deepest jet black with cool undertones and brilliant shine',
     image: '/shades/c1.webp',
   },
   {
-    id: 'raven',
-    name: 'Raven #1B',
+    id: '1b',
+    name: '#1b',
     hex: '#1f1610',
-    description: 'Natural soft black with subtle warm sheen',
+    description: 'Natural soft black with a subtle warm sheen',
     image: '/shades/c1b.webp',
   },
   {
-    id: 'dark-brown',
-    name: 'Dark Brown #2',
+    id: '2',
+    name: '#2',
     hex: '#2b1b12',
     description: 'Deep espresso brunette with multi-dimensional depth',
     image: '/shades/c2.webp',
   },
   {
-    id: 'chocolate-brown',
-    name: 'Chocolate Brown #4',
+    id: '4',
+    name: '#4',
     hex: '#3d2518',
     description: 'Rich warm cocoa with mahogany highlights',
     image: '/shades/c4.webp',
   },
   {
-    id: 'warm-auburn',
-    name: 'Warm Auburn #33',
+    id: '4-8',
+    name: '#4-8',
+    hex: '#4a3a2c',
+    description: 'Cool espresso root transitioning into a soft smoky brunette',
+    image: '/shades/p4-8.webp',
+  },
+  {
+    id: '8-16',
+    name: '#8-16',
+    hex: '#a37b4e',
+    description: 'Dark root melting into golden honey tips',
+    image: '/shades/p8-16.webp',
+  },
+  {
+    id: '10',
+    name: '#10',
     hex: '#6e2b17',
     description: 'Vibrant copper chestnut with golden reflects',
     image: '/shades/c10.webp',
   },
   {
-    id: 'honey-blonde',
-    name: 'Honey Blonde #18',
+    id: '10-60',
+    name: '#10-60',
     hex: '#a5825c',
-    description: 'Warm golden wheat blonde with natural salon dimension',
+    description: 'Warm golden wheat blonde with natural dimension',
     image: '/shades/p10-60.webp',
   },
   {
-    id: 'champagne-blonde',
-    name: 'Champagne Blonde #22',
+    id: '60a',
+    name: '#60a',
     hex: '#ddc9a6',
-    description: 'Neutral creamy beige blonde for luminous tone',
+    description: 'Neutral creamy beige blonde for a luminous tone',
     image: '/shades/c60a.webp',
   },
   {
-    id: 'platinum',
-    name: 'Pure Platinum #60',
+    id: '60b',
+    name: '#60b',
     hex: '#ddd2bd',
-    description: 'Clean Scandinavian icy blonde without yellow undertones',
+    description: 'Clean icy blonde without yellow undertones',
     image: '/shades/c60b.webp',
-  },
-  {
-    id: 'balayage-caramel',
-    name: 'Caramel Balayage',
-    hex: '#a37b4e',
-    description: 'Dark root melting gracefully into golden honey caramel tips',
-    image: '/shades/p8-16.webp',
-  },
-  {
-    id: 'balayage-ash',
-    name: 'Smokey Brown Blend',
-    hex: '#4a3a2c',
-    description: 'Cool espresso root transitioning into a soft smoky brunette',
-    image: '/shades/p4-8.webp',
   },
 ];
 
@@ -256,15 +256,15 @@ export const products: Product[] = [
     basePrice: 8900, // €89.00
     currency: 'EUR',
     availableShades: [
-      'ebony',
-      'raven',
-      'dark-brown',
-      'chocolate-brown',
-      'honey-blonde',
-      'champagne-blonde',
-      'platinum',
-      'balayage-caramel',
-      'balayage-ash',
+      '1',
+      '1b',
+      '2',
+      '4',
+      '10-60',
+      '60a',
+      '60b',
+      '8-16',
+      '4-8',
     ],
     availableLengths: [16, 18, 20, 22, 24],
     specs: {
@@ -288,7 +288,7 @@ export const products: Product[] = [
       'Half-width injected tapes designed specifically for delicate hairline, crown, and temple areas where standard tapes show. Provides discreet volume without adding bulk or scalp tension.',
     basePrice: 7900,
     currency: 'EUR',
-    availableShades: ['ebony', 'raven', 'chocolate-brown', 'honey-blonde', 'champagne-blonde', 'platinum'],
+    availableShades: ['1', '1b', '4', '10-60', '60a', '60b'],
     availableLengths: [16, 18, 20],
     specs: {
       material: '100% Double Drawn Remy Hair',
@@ -312,15 +312,15 @@ export const products: Product[] = [
     basePrice: 7900, // €79.00
     currency: 'EUR',
     availableShades: [
-      'ebony',
-      'raven',
-      'dark-brown',
-      'chocolate-brown',
-      'warm-auburn',
-      'honey-blonde',
-      'champagne-blonde',
-      'platinum',
-      'balayage-caramel',
+      '1',
+      '1b',
+      '2',
+      '4',
+      '10',
+      '10-60',
+      '60a',
+      '60b',
+      '8-16',
     ],
     availableLengths: [16, 18, 20, 22, 24],
     specs: {
@@ -343,7 +343,7 @@ export const products: Product[] = [
       'Curved U-shaped keratin tips designed for rapid salon application. Allows stylist to roll the keratin bond into a tiny rice-grain sized fusion point for effortless concealment in fine hair.',
     basePrice: 7500,
     currency: 'EUR',
-    availableShades: ['ebony', 'raven', 'dark-brown', 'chocolate-brown', 'champagne-blonde', 'platinum'],
+    availableShades: ['1', '1b', '2', '4', '60a', '60b'],
     availableLengths: [18, 20, 22],
     specs: {
       material: '100% Remy Human Hair',
@@ -367,15 +367,15 @@ export const products: Product[] = [
     basePrice: 13500, // €135.00
     currency: 'EUR',
     availableShades: [
-      'ebony',
-      'raven',
-      'dark-brown',
-      'chocolate-brown',
-      'honey-blonde',
-      'champagne-blonde',
-      'platinum',
-      'balayage-caramel',
-      'balayage-ash',
+      '1',
+      '1b',
+      '2',
+      '4',
+      '10-60',
+      '60a',
+      '60b',
+      '8-16',
+      '4-8',
     ],
     availableLengths: [16, 18, 20, 22, 24],
     specs: {
@@ -398,7 +398,7 @@ export const products: Product[] = [
       '150 grams of thick double drawn hair compressed onto an ultra-slim 0.8mm silicone-reinforced track. Ideal for creating dramatic transformations on thick hair with fewer track rows.',
     basePrice: 17500,
     currency: 'EUR',
-    availableShades: ['ebony', 'dark-brown', 'honey-blonde', 'champagne-blonde', 'platinum'],
+    availableShades: ['1', '2', '10-60', '60a', '60b'],
     availableLengths: [20, 22, 24],
     specs: {
       material: 'Double Drawn Virgin Grade Remy Hair',
@@ -422,15 +422,15 @@ export const products: Product[] = [
     basePrice: 11500, // €115.00
     currency: 'EUR',
     availableShades: [
-      'ebony',
-      'raven',
-      'dark-brown',
-      'chocolate-brown',
-      'warm-auburn',
-      'honey-blonde',
-      'champagne-blonde',
-      'platinum',
-      'balayage-ash',
+      '1',
+      '1b',
+      '2',
+      '4',
+      '10',
+      '10-60',
+      '60a',
+      '60b',
+      '4-8',
     ],
     availableLengths: [16, 18, 20, 22, 24],
     specs: {
@@ -453,7 +453,7 @@ export const products: Product[] = [
       'Hand-crafted individual wefts bundled for stacking. Extremely pliable and delicate on sensitive scalps. Stacks seamlessly up to 4 wefts per beaded row without tension.',
     basePrice: 14500,
     currency: 'EUR',
-    availableShades: ['ebony', 'chocolate-brown', 'honey-blonde', 'champagne-blonde', 'platinum', 'balayage-caramel'],
+    availableShades: ['1', '4', '10-60', '60a', '60b', '8-16'],
     availableLengths: [18, 20, 22],
     specs: {
       material: '100% Pure Virgin Human Hair',
@@ -726,6 +726,13 @@ export function getPriceForLength(product: Product, length: LengthInches): numbe
 
 export function getShadeById(id: ShadeId): Shade | undefined {
   return shades.find((s) => s.id === id);
+}
+
+/** Sort shade ids into palette order (dark → light) for consistent selectors. */
+export function orderedShades(ids: ShadeId[]): ShadeId[] {
+  return [...ids].sort(
+    (a, b) => shades.findIndex((s) => s.id === a) - shades.findIndex((s) => s.id === b)
+  );
 }
 
 export function getCategoryById(id: CategoryId): Category | undefined {

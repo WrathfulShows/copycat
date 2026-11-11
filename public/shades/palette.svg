@@ -3,43 +3,43 @@
   <text x="30" y="20" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#9C9C94">COLOUR PALETTE</text>
   <g>
     <rect x="30" y="30" width="110" height="95" rx="8" fill="#110b08" stroke="#00000014"/>
-    <text x="85" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Ebony #1</text>
+    <text x="85" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#1</text>
   </g>
   <g>
     <rect x="170" y="30" width="110" height="95" rx="8" fill="#1f1610" stroke="#00000014"/>
-    <text x="225" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Raven #1B</text>
+    <text x="225" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#1b</text>
   </g>
   <g>
     <rect x="310" y="30" width="110" height="95" rx="8" fill="#2b1b12" stroke="#00000014"/>
-    <text x="365" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Dark Brown #2</text>
+    <text x="365" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#2</text>
   </g>
   <g>
     <rect x="450" y="30" width="110" height="95" rx="8" fill="#3d2518" stroke="#00000014"/>
-    <text x="505" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Chocolate #4</text>
+    <text x="505" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#4</text>
   </g>
   <g>
-    <rect x="590" y="30" width="110" height="95" rx="8" fill="#6e2b17" stroke="#00000014"/>
-    <text x="645" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Warm Auburn #33</text>
+    <rect x="590" y="30" width="110" height="95" rx="8" fill="#4a3a2c" stroke="#00000014"/>
+    <text x="645" y="151" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#4-8</text>
   </g>
   <g>
-    <rect x="30" y="171" width="110" height="95" rx="8" fill="#a5825c" stroke="#00000014"/>
-    <text x="85" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Honey Blonde #18</text>
+    <rect x="30" y="171" width="110" height="95" rx="8" fill="#a37b4e" stroke="#00000014"/>
+    <text x="85" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#8-16</text>
   </g>
   <g>
-    <rect x="170" y="171" width="110" height="95" rx="8" fill="#ddc9a6" stroke="#00000014"/>
-    <text x="225" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Champagne #22</text>
+    <rect x="170" y="171" width="110" height="95" rx="8" fill="#6e2b17" stroke="#00000014"/>
+    <text x="225" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#10</text>
   </g>
   <g>
-    <rect x="310" y="171" width="110" height="95" rx="8" fill="#ddd2bd" stroke="#00000014"/>
-    <text x="365" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Platinum #60</text>
+    <rect x="310" y="171" width="110" height="95" rx="8" fill="#a5825c" stroke="#00000014"/>
+    <text x="365" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#10-60</text>
   </g>
   <g>
-    <rect x="450" y="171" width="110" height="95" rx="8" fill="#a37b4e" stroke="#00000014"/>
-    <text x="505" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Caramel Balayage</text>
+    <rect x="450" y="171" width="110" height="95" rx="8" fill="#ddc9a6" stroke="#00000014"/>
+    <text x="505" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#60a</text>
   </g>
   <g>
-    <rect x="590" y="171" width="110" height="95" rx="8" fill="#4a3a2c" stroke="#00000014"/>
-    <text x="645" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">Smokey Brown</text>
+    <rect x="590" y="171" width="110" height="95" rx="8" fill="#ddd2bd" stroke="#00000014"/>
+    <text x="645" y="292" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#382314">#60b</text>
   </g>
   <text x="365" y="370" font-family="Georgia, serif" font-size="14" letter-spacing="2" text-anchor="middle" fill="#9C9C94">COPYCAT HAIR EXTENSIONS</text>
 </svg>

@@ -8,6 +8,7 @@ import {
   getCategoryBySlug,
   getCategoryById,
   getShadeById,
+  orderedShades,
   productSlug,
   productImage,
   formatPrice,
@@ -187,7 +188,7 @@ export default async function ProductPage({
                   Available shades
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ash-700">
-                  {product.availableShades.map((id) => {
+                  {orderedShades(product.availableShades).map((id) => {
                     const shade = getShadeById(id);
                     if (!shade) return null;
                     return (

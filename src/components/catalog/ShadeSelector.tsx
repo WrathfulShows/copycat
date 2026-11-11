@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Shade, ShadeId, getShadeById } from '@/data/products';
+import { Shade, ShadeId, getShadeById, orderedShades } from '@/data/products';
 
 interface ShadeSelectorProps {
   availableShades: ShadeId[];
@@ -24,7 +24,7 @@ export default function ShadeSelector({
   onChange,
   compact = false,
 }: ShadeSelectorProps) {
-  const shadesToShow = availableShades
+  const shadesToShow = orderedShades(availableShades)
     .map((id) => getShadeById(id))
     .filter(Boolean) as Shade[];
 
