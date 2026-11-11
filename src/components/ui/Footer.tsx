@@ -1,19 +1,21 @@
 import Link from 'next/link';
 import { Instagram, Facebook, Mail, Phone } from 'lucide-react';
+import { categories } from '@/data/products';
 
-const FOOTER_LINKS = {
-  Shop: [
-    { label: 'Tape-In Extensions', href: '/catalog/tape-in' },
-    { label: 'Weft / Weave', href: '/catalog/weft' },
-    { label: 'Micro-Ring', href: '/catalog/micro-ring' },
-    { label: 'Clip-In', href: '/catalog/clip-in' },
-    { label: 'Accessories', href: '/catalog/accessories' },
-  ],
+const hairLinks = categories
+  .filter((c) => c.department === 'extensions')
+  .map((c) => ({ label: c.name, href: `/catalog/${c.id}` }));
+
+const lashLinks = categories
+  .filter((c) => c.department === 'lashes')
+  .map((c) => ({ label: c.name, href: `/catalog/${c.id}` }));
+
+const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
+  Shop: [...hairLinks, ...lashLinks],
   'Trade Account': [
     { label: 'Apply for Trade Account', href: '/trade-account' },
-    { label: 'Trade Pricing', href: '/trade-pricing' },
-    { label: 'Education & Training', href: '/education' },
     { label: 'Colour Matching', href: '/colour-match' },
+    { label: 'About CopyCat', href: '/about' },
   ],
   Support: [
     { label: 'Contact Us', href: '/contact' },
@@ -27,35 +29,52 @@ const FOOTER_LINKS = {
 export default function Footer() {
   return (
     <footer className="site-footer">
-      {/* Top band */}
       <div className="border-b border-ash-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
             {/* Brand column */}
-            <div className="lg:col-span-2 space-y-5">
-              <span className="font-display text-2xl text-ivory tracking-widest font-semibold" style={{letterSpacing:'0.15em'}}>
+            <div className="space-y-5 lg:col-span-2">
+              <span
+                className="font-display text-2xl font-semibold tracking-widest text-ivory"
+                style={{ letterSpacing: '0.15em' }}
+              >
                 Copy<span className="text-mocha-400">Cat</span>
               </span>
-              <p className="text-ash-400 text-sm font-body font-light leading-relaxed max-w-xs">
-                Professional hair extensions supplied wholesale to salons,
-                stylists, and beauty professionals across Ireland &amp; the UK.
+              <p className="max-w-xs font-body text-sm font-light leading-relaxed text-ash-400">
+                Professional hair extensions and lash trays supplied wholesale to salons, stylists
+                and beauty professionals across Ireland &amp; the UK.
               </p>
               <div className="space-y-2">
-                <a href="mailto:trade@copycathair.ie" className="flex items-center gap-2 text-ash-400 hover:text-ivory text-sm font-body transition-colors">
+                <a
+                  href="mailto:trade@copycathair.ie"
+                  className="flex items-center gap-2 font-body text-sm text-ash-400 transition-colors hover:text-ivory"
+                >
                   <Mail size={14} /> trade@copycathair.ie
                 </a>
-                <a href="tel:+35312345678" className="flex items-center gap-2 text-ash-400 hover:text-ivory text-sm font-body transition-colors">
+                <a
+                  href="tel:+35312345678"
+                  className="flex items-center gap-2 font-body text-sm text-ash-400 transition-colors hover:text-ivory"
+                >
                   <Phone size={14} /> +353 1 234 5678
                 </a>
               </div>
               <div className="flex items-center gap-4 pt-2">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-                   className="text-ash-500 hover:text-ivory transition-colors" aria-label="Instagram">
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ash-500 transition-colors hover:text-ivory"
+                  aria-label="CopyCat on Instagram"
+                >
                   <Instagram size={18} />
                 </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
-                   className="text-ash-500 hover:text-ivory transition-colors" aria-label="Facebook">
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ash-500 transition-colors hover:text-ivory"
+                  aria-label="CopyCat on Facebook"
+                >
                   <Facebook size={18} />
                 </a>
               </div>
@@ -67,7 +86,7 @@ export default function Footer() {
                 <h3 className="footer-heading">{heading}</h3>
                 <ul className="space-y-2">
                   {links.map((link) => (
-                    <li key={link.label}>
+                    <li key={`${heading}-${link.label}`}>
                       <Link href={link.href} className="footer-link">
                         {link.label}
                       </Link>
@@ -80,12 +99,11 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p className="text-ash-600 text-xs font-body tracking-wide">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
+        <p className="font-body text-xs tracking-wide text-ash-600">
           &copy; {new Date().getFullYear()} CopyCat Hair Extensions. All rights reserved.
         </p>
-        <p className="text-ash-700 text-xs font-body tracking-widest uppercase">
+        <p className="font-body text-xs uppercase tracking-widest text-ash-700">
           Professional Trade Only
         </p>
       </div>

@@ -22,23 +22,41 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://copycathair.ie'),
   title: {
     default: 'CopyCat Hair Extensions — Premium Trade Supplier',
     template: '%s | CopyCat Hair Extensions',
   },
   description:
-    'Professional-grade hair extensions for salons, stylists, and beauty professionals. Tape-in, weft, micro-ring, and clip-in extensions supplied wholesale.',
+    'Trade wholesale supplier of human hair extensions (injection tapes, prebonds, genius wefts, sew-ins) and C & D curl lash trays for salons and stylists in Ireland and the UK.',
   keywords: [
     'hair extensions wholesale',
-    'tape-in extensions',
+    'injection tape extensions',
+    'genius weft',
+    'prebond hair extensions',
+    'sew in weft',
+    'lash trays wholesale',
     'hair extensions trade supplier',
-    'salon hair extensions',
-    'weft hair extensions',
+    'salon hair extensions ireland',
   ],
   openGraph: {
     type: 'website',
     locale: 'en_IE',
     siteName: 'CopyCat Hair Extensions',
+    url: '/',
+    title: 'CopyCat Hair Extensions — Premium Trade Supplier',
+    description:
+      'Wholesale human hair extensions and lash trays for salons and stylists in Ireland and the UK.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'CopyCat Hair Extensions — Premium Trade Supplier',
+    description:
+      'Wholesale human hair extensions and lash trays for salons and stylists in Ireland and the UK.',
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
