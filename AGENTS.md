@@ -35,7 +35,7 @@
 - `PAYMENT_PROVIDER=mock` is a local-only harness (`/checkout/mock-pay`, no card fields) that must 404 in production; production refuses checkout when no Dojo key is set.
 
 ## Orders / email / secrets
-- Orders: in-memory store today, guarded by `assertPersistentStorage()` so production refuses checkout without `DATABASE_URL`. Durable Postgres via `@neondatabase/serverless` is the next step; ask before adding the dependency.
+- Orders: in-memory store today, guarded by `assertPersistentStorage()` so production always refuses checkout until a durable store exists (setting `DATABASE_URL` alone does not change that). Postgres via `@neondatabase/serverless` is the next step; ask before adding the dependency.
 - Email: Resend via fetch. Without a key, log only — never throw during a webhook.
 - Never read, print or commit `.env*`. `.env.example` is the only env file in git.
 

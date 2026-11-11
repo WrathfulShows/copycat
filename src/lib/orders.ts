@@ -171,10 +171,12 @@ export function getOrderStore(): OrderStore {
 
 /**
  * Production must not use the in-memory store: orders would vanish on deploy and
- * webhooks would fail to find them. Refuse checkout instead of losing sales.
+ * webhooks would fail to find them. Until the Postgres store lands, production
+ * checkout refuses to run — even when DATABASE_URL is set, because nothing reads
+ * it yet. Refusing is better than silently losing paid orders.
  */
 export function assertPersistentStorage(): void {
-  if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) {
-    throw new Error('Order storage is not configured for production.');
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Durable order storage is not implemented yet.');
   }
 }
