@@ -22,6 +22,7 @@ export interface CartItem {
   imageUrl?: string;
   shade?: string;
   length?: string;
+  curl?: string;
 }
 
 interface CartState {

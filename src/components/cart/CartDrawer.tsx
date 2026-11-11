@@ -140,9 +140,9 @@ export default function CartDrawer() {
                       <h3 className="font-display font-medium text-ash-900 text-base leading-snug truncate">
                         {item.name}
                       </h3>
-                      {(item.shade || item.length) && (
+                      {(item.shade || item.length || item.curl) && (
                         <p className="text-ash-500 text-xs font-body mt-0.5 tracking-wide">
-                          {[item.shade, item.length].filter(Boolean).join(' · ')}
+                          {[item.shade, item.length, item.curl].filter(Boolean).join(' · ')}
                         </p>
                       )}
                       <p className="text-mocha-500 font-medium text-sm mt-1">

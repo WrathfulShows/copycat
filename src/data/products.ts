@@ -1,22 +1,40 @@
-// All prices in minor currency units (pence/cents) for Dojo payment processing
-// €/£ — Irish/UK salon trade pricing
+// Copycat Hair Extensions & Eyelashes Catalog
+// All prices in minor currency units (cents/pence) for Dojo payment processing
+
+export type Department = 'extensions' | 'lashes';
+
+export type ExtensionCategory =
+  | 'injection-tapes'
+  | 'prebonds'
+  | 'genius-wefts'
+  | 'sew-ins';
+
+export type LashCategory =
+  | 'fairy-lashes'
+  | 'russian-lashes'
+  | 'classic-lashes'
+  | 'ezcurl-lashes';
+
+export type CategoryId = ExtensionCategory | LashCategory;
+
+export type LashCurl = 'C Curl' | 'D Curl';
 
 export type ShadeId =
   | 'ebony'
   | 'raven'
-  | 'honey-blonde'
-  | 'platinum'
-  | 'champagne-blonde'
-  | 'balayage-caramel'
-  | 'balayage-ash'
   | 'chocolate-brown'
+  | 'dark-brown'
   | 'warm-auburn'
-  | 'dark-brown';
+  | 'honey-blonde'
+  | 'champagne-blonde'
+  | 'platinum'
+  | 'balayage-caramel'
+  | 'balayage-ash';
 
 export interface Shade {
   id: ShadeId;
   name: string;
-  hex: string; // for swatch display
+  hex: string;
   description: string;
 }
 
@@ -25,50 +43,45 @@ export type LengthInches = 16 | 18 | 20 | 22 | 24;
 export interface LengthOption {
   inches: LengthInches;
   label: string;
-  priceModifier: number; // minor units added to base price
+  priceModifier: number; // minor units added to basePrice
 }
-
-export type CategoryId =
-  | 'tape-ins'
-  | 'invisible-wefts'
-  | 'keratin-pre-bonds'
-  | 'clip-ins'
-  | 'aftercare'
-  | 'salon-tools';
 
 export interface Category {
   id: CategoryId;
+  department: Department;
   name: string;
   description: string;
-  icon: string; // lucide icon name
+  icon: string;
 }
 
 export interface ProductSpec {
-  weight?: string;
-  quantity?: string;
   material: string;
   origin?: string;
-  bond?: string;
-  volume?: string;
-  coverage?: string;
+  weight?: string;
+  quantity?: string;
   application?: string;
+  curl?: string;
+  thickness?: string;
+  lengths?: string;
+  tray?: string;
 }
 
 export interface Product {
   id: string;
+  department: Department;
   categoryId: CategoryId;
   name: string;
   tagline: string;
   description: string;
-  basePrice: number; // minor units (e.g. 4500 = €45.00)
+  basePrice: number; // minor currency units (e.g. 8900 = €89.00)
   currency: 'EUR' | 'GBP';
   availableShades?: ShadeId[];
   availableLengths?: LengthInches[];
+  availableCurls?: LashCurl[];
   specs: ProductSpec;
   badge?: 'bestseller' | 'new' | 'professional' | 'trade-exclusive';
   featured?: boolean;
   imageAlt: string;
-  // gradient used as placeholder image
   imagePlaceholder: string;
 }
 
@@ -77,63 +90,63 @@ export interface Product {
 export const shades: Shade[] = [
   {
     id: 'ebony',
-    name: 'Ebony',
-    hex: '#1a0a00',
-    description: 'Deepest black with blue-toned cool undertones',
+    name: 'Ebony #1',
+    hex: '#110b08',
+    description: 'Deepest jet black with cool undertones and brilliant shine',
   },
   {
     id: 'raven',
-    name: 'Raven',
-    hex: '#2d1a0a',
-    description: 'Rich blue-black with subtle natural sheen',
-  },
-  {
-    id: 'chocolate-brown',
-    name: 'Chocolate Brown',
-    hex: '#3d1f0d',
-    description: 'Warm, deep brown with mahogany undertones',
-  },
-  {
-    id: 'warm-auburn',
-    name: 'Warm Auburn',
-    hex: '#7c3614',
-    description: 'Rich copper-red with warm golden highlights',
+    name: 'Raven #1B',
+    hex: '#1f1610',
+    description: 'Natural soft black with subtle warm sheen',
   },
   {
     id: 'dark-brown',
-    name: 'Dark Brown',
-    hex: '#2b1709',
-    description: 'Natural dark brunette with cool undertones',
+    name: 'Dark Brown #2',
+    hex: '#2b1b12',
+    description: 'Deep espresso brunette with multi-dimensional depth',
+  },
+  {
+    id: 'chocolate-brown',
+    name: 'Chocolate Brown #4',
+    hex: '#3d2518',
+    description: 'Rich warm cocoa with mahogany highlights',
+  },
+  {
+    id: 'warm-auburn',
+    name: 'Warm Auburn #33',
+    hex: '#6e2b17',
+    description: 'Vibrant copper chestnut with golden reflects',
   },
   {
     id: 'honey-blonde',
-    name: 'Honey Blonde',
-    hex: '#c8882a',
-    description: 'Sun-kissed medium blonde with warm golden tones',
+    name: 'Honey Blonde #18',
+    hex: '#c29759',
+    description: 'Warm golden wheat blonde with natural salon dimension',
   },
   {
     id: 'champagne-blonde',
-    name: 'Champagne Blonde',
-    hex: '#d4b483',
-    description: 'Delicate cool blonde with soft beige undertones',
+    name: 'Champagne Blonde #22',
+    hex: '#d8b98b',
+    description: 'Neutral creamy beige blonde for luminous tone',
   },
   {
     id: 'platinum',
-    name: 'Platinum',
-    hex: '#e8dcc8',
-    description: 'Icy, near-white blonde with silver cool tones',
+    name: 'Pure Platinum #60',
+    hex: '#e8dcbe',
+    description: 'Clean Scandinavian icy blonde without yellow undertones',
   },
   {
     id: 'balayage-caramel',
-    name: 'Balayage Caramel',
-    hex: '#8b5e2a',
-    description: 'Hand-painted dark root to caramel mid-lengths',
+    name: 'Caramel Melt Balayage',
+    hex: '#8a5933',
+    description: 'Dark root melting gracefully into golden honey caramel tips',
   },
   {
     id: 'balayage-ash',
-    name: 'Balayage Ash',
-    hex: '#7a7060',
-    description: 'Natural root melting into cool ash-blonde ends',
+    name: 'Smokey Ash Balayage',
+    hex: '#78695d',
+    description: 'Cool espresso root transitioning to icy Nordic ash',
   },
 ];
 
@@ -141,470 +154,533 @@ export const shades: Shade[] = [
 
 export const lengthOptions: LengthOption[] = [
   { inches: 16, label: '16"', priceModifier: 0 },
-  { inches: 18, label: '18"', priceModifier: 1000 },
-  { inches: 20, label: '20"', priceModifier: 2000 },
-  { inches: 22, label: '22"', priceModifier: 3000 },
-  { inches: 24, label: '24"', priceModifier: 4000 },
+  { inches: 18, label: '18"', priceModifier: 1200 },
+  { inches: 20, label: '20"', priceModifier: 2400 },
+  { inches: 22, label: '22"', priceModifier: 3600 },
+  { inches: 24, label: '24"', priceModifier: 4800 },
 ];
+
+export const lashCurls: LashCurl[] = ['C Curl', 'D Curl'];
 
 // ─── Categories ──────────────────────────────────────────────────────────────
 
 export const categories: Category[] = [
+  // Hair Extensions
   {
-    id: 'tape-ins',
-    name: 'Tape-In Extensions',
-    description: 'Seamless, virtually undetectable tape bonds for natural-looking volume and length',
+    id: 'injection-tapes',
+    department: 'extensions',
+    name: 'Injection Tapes',
+    description: 'Invisible injected polyurethane skin weft tapes for root-mimicking realism',
     icon: 'Layers',
   },
   {
-    id: 'invisible-wefts',
-    name: 'Invisible Wefts',
-    description: 'Flat, sewn-in wefts that lie completely flat against the scalp',
-    icon: 'Minus',
-  },
-  {
-    id: 'keratin-pre-bonds',
-    name: 'Keratin Pre-Bonds',
-    description: 'Italian keratin tip bonds fused for a secure, long-lasting application',
+    id: 'prebonds',
+    department: 'extensions',
+    name: 'Prebonds',
+    description: 'Italian keratin pre-bonded tips for secure, long-lasting 360° individual movement',
     icon: 'Zap',
   },
   {
-    id: 'clip-ins',
-    name: 'Clip-In Extensions',
-    description: 'Instant volume and length — salon-quality clips that stay put all day',
-    icon: 'Grip',
+    id: 'genius-wefts',
+    department: 'extensions',
+    name: 'Genius Wefts',
+    description: 'Ultra-thin 0.8mm seam cuttable anywhere without fraying, shedding, or return hair',
+    icon: 'Minus',
   },
   {
-    id: 'aftercare',
-    name: 'Hair Aftercare',
-    description: 'Professional extension-safe haircare to extend wear and maintain condition',
+    id: 'sew-ins',
+    department: 'extensions',
+    name: 'Sew Ins',
+    description: 'Reinforced double-track sew-in hair wefts for beaded rows and voluminous installs',
+    icon: 'Scissors',
+  },
+
+  // Eyelashes
+  {
+    id: 'fairy-lashes',
+    department: 'lashes',
+    name: 'Fairy Lashes',
+    description: 'Spiked, textured wispy lashes in C & D curl for trending fairy & manga sets',
     icon: 'Sparkles',
   },
   {
-    id: 'salon-tools',
-    name: 'Salon Pro Tools',
-    description: 'Professional-grade tools for flawless application, removal and styling',
-    icon: 'Wrench',
+    id: 'russian-lashes',
+    department: 'lashes',
+    name: 'Russian Lashes',
+    description: 'Deep velvet multi-lash volume fans in C & D curl for dense, fluffy glamour',
+    icon: 'Feather',
+  },
+  {
+    id: 'classic-lashes',
+    department: 'lashes',
+    name: 'Classic Lashes',
+    description: '1:1 individual single lash trays in C & D curl for timeless, clean definition',
+    icon: 'Eye',
+  },
+  {
+    id: 'ezcurl-lashes',
+    department: 'lashes',
+    name: 'Ezcurl Lashes',
+    description: 'Easy-fan rapid blooming lashes in C & D curl with magnetic anti-split roots',
+    icon: 'RotateCw',
   },
 ];
 
-// ─── Products ────────────────────────────────────────────────────────────────
-
-const HAIR_SHADES: ShadeId[] = [
-  'ebony',
-  'raven',
-  'chocolate-brown',
-  'dark-brown',
-  'warm-auburn',
-  'honey-blonde',
-  'champagne-blonde',
-  'platinum',
-  'balayage-caramel',
-  'balayage-ash',
-];
-
-const HAIR_LENGTHS: LengthInches[] = [16, 18, 20, 22, 24];
+// ─── Product Database ────────────────────────────────────────────────────────
 
 export const products: Product[] = [
-  // ── TAPE-INS ──────────────────────────────────────────────────────────────
-  {
-    id: 'tape-in-seamless-remy',
-    categoryId: 'tape-ins',
-    name: 'Seamless Remy Tape-In Extensions',
-    tagline: 'Invisible bonds. Undeniable volume.',
-    description:
-      'Crafted from 100% ethically sourced Remy human hair, these tape extensions feature an ultra-thin, transparent adhesive bond that lies completely flat. Each pack contains 20 wefts for a full head application, delivering 50–60g of additional volume and length. The silicone-free adhesive is gentle on natural hair and allows for clean removal and re-application.',
-    basePrice: 8900,
-    currency: 'EUR',
-    availableShades: HAIR_SHADES,
-    availableLengths: HAIR_LENGTHS,
-    specs: {
-      weight: '50g per pack (20 wefts)',
-      quantity: '20 wefts',
-      material: '100% Remy Human Hair',
-      origin: 'European',
-      application: 'Tape adhesive bond',
-    },
-    badge: 'bestseller',
-    featured: true,
-    imageAlt: 'Seamless Remy Tape-In Hair Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #c8882a 0%, #d4b483 50%, #e8dcc8 100%)',
-  },
-  {
-    id: 'tape-in-nano-thin',
-    categoryId: 'tape-ins',
-    name: 'Nano-Thin Tape Extensions',
-    tagline: 'Thinner than skin. Stronger than ever.',
-    description:
-      'Our most discreet tape bond at just 0.4mm thick — the industry\'s thinnest. Designed for fine or thinning hair types where standard tape bonds leave a telltale ridge. Formulated with a medical-grade heat-activated adhesive that bonds at 180°C for instant, durable hold. Each weft measures 4cm × 0.8cm.',
-    basePrice: 9900,
-    currency: 'EUR',
-    availableShades: HAIR_SHADES,
-    availableLengths: HAIR_LENGTHS,
-    specs: {
-      weight: '45g per pack (20 wefts)',
-      quantity: '20 wefts',
-      material: '100% Remy Human Hair',
-      origin: 'Indian Remy',
-      application: 'Heat-activated nano tape',
-    },
-    badge: 'professional',
-    imageAlt: 'Nano-Thin Tape Hair Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #2d1a0a 0%, #7c3614 50%, #c8882a 100%)',
-  },
-  {
-    id: 'tape-in-curly-remy',
-    categoryId: 'tape-ins',
-    name: 'Curly Remy Tape-In Extensions',
-    tagline: 'Natural curl pattern. Remy integrity.',
-    description:
-      'Body wave and natural curl patterns sourced from donors with similar curl types — no artificial texturising. These tape extensions blend effortlessly with naturally wavy and curly hair textures. Steam-processed for longevity, they maintain their curl through multiple washes.',
-    basePrice: 10500,
-    currency: 'EUR',
-    availableShades: ['ebony', 'raven', 'chocolate-brown', 'dark-brown', 'warm-auburn', 'honey-blonde'],
-    availableLengths: [16, 18, 20],
-    specs: {
-      weight: '50g per pack (20 wefts)',
-      quantity: '20 wefts',
-      material: '100% Remy Human Hair — Natural Wave',
-      origin: 'Brazilian Remy',
-      application: 'Tape adhesive bond',
-    },
-    badge: 'new',
-    imageAlt: 'Curly Remy Tape-In Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #1a0a00 0%, #3d1f0d 60%, #7c3614 100%)',
-  },
+  // =========================================================================
+  // HAIR EXTENSIONS
+  // =========================================================================
 
-  // ── INVISIBLE WEFTS ───────────────────────────────────────────────────────
+  // 1. Injection Tapes
   {
-    id: 'invisible-weft-genius',
-    categoryId: 'invisible-wefts',
-    name: 'Genius Invisible Weft Extensions',
-    tagline: 'Sewn flat. Looks natural.',
+    id: 'ext-injection-tape-pro',
+    department: 'extensions',
+    categoryId: 'injection-tapes',
+    name: 'Signature Injection Tape-In Extensions',
+    tagline: 'The invisible scalp-sprouting revolution.',
     description:
-      'The Genius Weft is machine-sewn to a 0.1mm ultra-flat base — 80% thinner than a standard weft. The slim bond creates zero bulk when beaded or sewn in, allowing even the most movement-heavy styles to conceal the attachment seamlessly. Sold by the bundle; one pack covers a full head installation (3 bundles recommended for dense coverage).',
-    basePrice: 14500,
+      'Engineered with advanced polyurethane injection technology where every strand is individually injected into the flexible tape base. Mimics natural scalp hair growth seamlessly, making it virtually undetectable even with hair tied high. Double drawn 100% Remy human hair with intact cuticles.',
+    basePrice: 8900, // €89.00
     currency: 'EUR',
-    availableShades: HAIR_SHADES,
-    availableLengths: HAIR_LENGTHS,
-    specs: {
-      weight: '100g per bundle',
-      quantity: '1 bundle (100cm weft width)',
-      material: '100% Virgin Remy Human Hair',
-      origin: 'South European',
-      application: 'Sew-in / bead-in / micro-ring weft',
-    },
-    badge: 'trade-exclusive',
-    featured: true,
-    imageAlt: 'Genius Invisible Weft Hair Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #e8dcc8 0%, #d4b483 50%, #c8882a 100%)',
-  },
-  {
-    id: 'invisible-weft-hand-tied',
-    categoryId: 'invisible-wefts',
-    name: 'Hand-Tied Weft Extensions',
-    tagline: 'The original artisan weft.',
-    description:
-      'Each weft is hand-knotted by artisan craftspeople — a technique that leaves zero bulk and no glue residue along the return. The natural fallback of a hand-tied weft means hair flows and behaves exactly as natural. Best applied with a skilled extension technician using the row method.',
-    basePrice: 17900,
-    currency: 'EUR',
-    availableShades: HAIR_SHADES,
-    availableLengths: HAIR_LENGTHS,
-    specs: {
-      weight: '90–100g per bundle',
-      quantity: '1 bundle',
-      material: '100% Virgin Human Hair',
-      origin: 'Russian',
-      application: 'Sew-in bead-row method',
-    },
-    badge: 'professional',
-    featured: true,
-    imageAlt: 'Hand-Tied Weft Hair Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #d4b483 0%, #8b5e2a 100%)',
-  },
-
-  // ── KERATIN PRE-BONDS ─────────────────────────────────────────────────────
-  {
-    id: 'keratin-flat-tip',
-    categoryId: 'keratin-pre-bonds',
-    name: 'Italian Keratin Flat-Tip Bonds',
-    tagline: 'Italian keratin. Salon-perfected results.',
-    description:
-      'Pre-tipped with premium Italian keratin — the gold standard in fusion bonds. The flat-tip design reduces movement and helps bonds sit naturally close to the scalp without rotation. Applied with a low-heat fusion wand at 150–165°C. Each strand delivers a precise, undetectable bond for 3–6 months of wear with proper aftercare.',
-    basePrice: 12900,
-    currency: 'EUR',
-    availableShades: HAIR_SHADES,
-    availableLengths: HAIR_LENGTHS,
-    specs: {
-      weight: '50g (100 strands)',
-      quantity: '100 strands',
-      material: '100% Remy Human Hair',
-      bond: 'Italian Keratin Flat-Tip',
-      origin: 'European Remy',
-      application: 'Fusion wand — 150–165°C',
-    },
-    badge: 'bestseller',
-    featured: true,
-    imageAlt: 'Italian Keratin Flat-Tip Bonds',
-    imagePlaceholder: 'linear-gradient(135deg, #2d1a0a 0%, #8b5e2a 50%, #d4b483 100%)',
-  },
-  {
-    id: 'keratin-nano-tip',
-    categoryId: 'keratin-pre-bonds',
-    name: 'Nano-Tip Keratin Extensions',
-    tagline: 'The smallest bond. The biggest impact.',
-    description:
-      'Nano tips are 90% smaller than a standard keratin tip — just 1mm in diameter. Designed for extremely fine hair or clients who cannot tolerate the weight or visibility of larger bonds. Applied using a nano-wand at gentle temperatures, these bonds are barely detectable at the scalp while still delivering lasting hold.',
-    basePrice: 15500,
-    currency: 'EUR',
-    availableShades: HAIR_SHADES,
+    availableShades: [
+      'ebony',
+      'raven',
+      'dark-brown',
+      'chocolate-brown',
+      'honey-blonde',
+      'champagne-blonde',
+      'platinum',
+      'balayage-caramel',
+      'balayage-ash',
+    ],
     availableLengths: [16, 18, 20, 22, 24],
     specs: {
-      weight: '25g (100 nano strands)',
-      quantity: '100 strands',
-      material: '100% Virgin Remy Human Hair',
-      bond: 'Nano Keratin Tip — 1mm',
-      origin: 'European',
-      application: 'Nano fusion wand — 140–155°C',
+      material: '100% Cuticle-Aligned Double Drawn Remy Human Hair',
+      origin: 'European Virgin Source',
+      weight: '50g per pack',
+      quantity: '20 pieces (10 sandwiches)',
+      application: 'Medical-grade hypoallergenic adhesive tabs (6–8 week salon wear)',
     },
-    badge: 'professional',
-    imageAlt: 'Nano-Tip Keratin Hair Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #7a7060 0%, #d4b483 100%)',
+    badge: 'bestseller',
+    featured: true,
+    imageAlt: 'Signature Injection Tape-In Extensions',
+    imagePlaceholder: 'linear-gradient(135deg, #2b1b12 0%, #d8b98b 60%, #110b08 100%)',
   },
   {
-    id: 'keratin-u-tip',
-    categoryId: 'keratin-pre-bonds',
-    name: 'U-Tip Fusion Extensions',
-    tagline: 'Classic fusion. Enduring elegance.',
+    id: 'ext-injection-tape-slim',
+    department: 'extensions',
+    categoryId: 'injection-tapes',
+    name: 'Micro-Slim Injection Tape Hair',
+    tagline: 'Featherweight crown and temple filler.',
     description:
-      'The original fusion extension method — a horseshoe-shaped keratin tip that wraps securely around natural hair strands. Available in a full range of lengths and our complete shade collection. Each strand is 0.5g, allowing precise density customisation. Ideal for colour-matched blending and natural movement.',
-    basePrice: 11900,
-    currency: 'EUR',
-    availableShades: HAIR_SHADES,
-    availableLengths: HAIR_LENGTHS,
-    specs: {
-      weight: '50g (100 strands × 0.5g)',
-      quantity: '100 strands',
-      material: '100% Remy Human Hair',
-      bond: 'U-Tip Keratin',
-      origin: 'Indian Remy',
-      application: 'Fusion wand — 160–180°C',
-    },
-    imageAlt: 'U-Tip Fusion Hair Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #1a0a00 0%, #c8882a 100%)',
-  },
-
-  // ── CLIP-INS ──────────────────────────────────────────────────────────────
-  {
-    id: 'clip-in-deluxe-set',
-    categoryId: 'clip-ins',
-    name: 'Deluxe Remy Clip-In Set',
-    tagline: 'Full head. Five minutes.',
-    description:
-      'A complete 7-piece clip-in set covering the entire head with graduated weft widths — from a 20cm four-clip crown piece down to 5cm single-clip panels for the temples. Each weft uses reinforced pressure-sensitive clips with silicone lining to grip without slipping. 100% Remy hair that can be blow-dried, curled, and straightened.',
+      'Half-width injected tapes designed specifically for delicate hairline, crown, and temple areas where standard tapes show. Provides discreet volume without adding bulk or scalp tension.',
     basePrice: 7900,
     currency: 'EUR',
-    availableShades: HAIR_SHADES,
-    availableLengths: HAIR_LENGTHS,
+    availableShades: ['ebony', 'raven', 'chocolate-brown', 'honey-blonde', 'champagne-blonde', 'platinum'],
+    availableLengths: [16, 18, 20],
     specs: {
-      weight: '120g (7-piece set)',
-      quantity: '7 pieces',
-      material: '100% Remy Human Hair',
-      application: 'Pressure clip — silicone-lined',
+      material: '100% Double Drawn Remy Hair',
+      weight: '30g per pack',
+      quantity: '20 micro pieces (10 sandwiches)',
+      application: 'Ultra-thin injected bond for fine hair',
+    },
+    badge: 'professional',
+    imageAlt: 'Micro-Slim Injection Tape Hair',
+    imagePlaceholder: 'linear-gradient(135deg, #1f1610 0%, #c29759 80%)',
+  },
+
+  // 2. Prebonds
+  {
+    id: 'ext-prebonds-italian-keratin',
+    department: 'extensions',
+    categoryId: 'prebonds',
+    name: 'Italian Keratin Flat-Tip Prebonds',
+    tagline: 'Maximum 360° rotation and endurance.',
+    description:
+      'High-grade pure Italian keratin fusion bonds crafted to mold cleanly around natural hair. Won\'t turn brittle or white under salon heat, offering 3 to 5 months of seamless wear. Flat-tip design lies flush against the scalp for total comfort.',
+    basePrice: 7900, // €79.00
+    currency: 'EUR',
+    availableShades: [
+      'ebony',
+      'raven',
+      'dark-brown',
+      'chocolate-brown',
+      'warm-auburn',
+      'honey-blonde',
+      'champagne-blonde',
+      'platinum',
+      'balayage-caramel',
+    ],
+    availableLengths: [16, 18, 20, 22, 24],
+    specs: {
+      material: '100% Remy Human Hair (Cuticle Intact)',
+      weight: '50g (1g per strand)',
+      quantity: '50 individual bonded tips',
+      application: 'Hot fusion / ultrasonic cold fusion',
     },
     badge: 'bestseller',
     featured: true,
-    imageAlt: 'Deluxe Remy Clip-In Extension Set',
-    imagePlaceholder: 'linear-gradient(135deg, #c8882a 0%, #e8dcc8 100%)',
+    imageAlt: 'Italian Keratin Flat-Tip Prebonds',
+    imagePlaceholder: 'linear-gradient(135deg, #3d2518 0%, #c29759 70%, #110b08 100%)',
   },
   {
-    id: 'clip-in-topper',
-    categoryId: 'clip-ins',
-    name: 'Crown Volume Topper',
-    tagline: 'Instant density at the crown.',
+    id: 'ext-prebonds-nano-tip',
+    department: 'extensions',
+    categoryId: 'prebonds',
+    name: 'Prebonded U-Tip Fusion Extensions',
+    tagline: 'Precision curve for effortless rolling.',
     description:
-      'Specifically designed for crown volume loss or thinning partings, the Crown Topper integrates a mono-filament base with natural-looking scalp simulation. Four precision clips anchor the piece securely through movement and wind. Blends with existing hair via a feathered perimeter weft.',
-    basePrice: 11500,
+      'Curved U-shaped keratin tips designed for rapid salon application. Allows stylist to roll the keratin bond into a tiny rice-grain sized fusion point for effortless concealment in fine hair.',
+    basePrice: 7500,
     currency: 'EUR',
-    availableShades: ['ebony', 'raven', 'chocolate-brown', 'dark-brown', 'honey-blonde', 'champagne-blonde', 'platinum'],
-    availableLengths: [14, 16, 18] as LengthInches[],
+    availableShades: ['ebony', 'raven', 'dark-brown', 'chocolate-brown', 'champagne-blonde', 'platinum'],
+    availableLengths: [18, 20, 22],
     specs: {
-      weight: '50g',
-      quantity: '1 piece',
-      material: '100% Human Hair — Mono-filament base',
-      application: '4-clip pressure clip',
-    },
-    imageAlt: 'Crown Volume Topper Hair Piece',
-    imagePlaceholder: 'linear-gradient(135deg, #e8dcc8 0%, #c8882a 50%, #3d1f0d 100%)',
-  },
-
-  // ── AFTERCARE ─────────────────────────────────────────────────────────────
-  {
-    id: 'aftercare-bond-shampoo',
-    categoryId: 'aftercare',
-    name: 'Extension Bond-Safe Shampoo',
-    tagline: 'Cleanse without compromise.',
-    description:
-      'Sulphate-free, paraben-free formula developed specifically for bonded and wefted hair extensions. pH-balanced to 4.5–5.5 to protect the hair cuticle and prevent bond degradation. Infused with Argan oil and hydrolysed Keratin to maintain moisture and prevent protein loss. 300ml professional salon bottle.',
-    basePrice: 2200,
-    currency: 'EUR',
-    specs: {
-      volume: '300ml',
-      material: 'Sulphate-free, Paraben-free',
-      coverage: '30–40 applications',
+      material: '100% Remy Human Hair',
+      weight: '50g (0.8g per strand)',
+      quantity: '60 bonded strands',
+      application: 'Heat clamp fusion',
     },
     badge: 'trade-exclusive',
-    imageAlt: 'Extension Bond-Safe Shampoo',
-    imagePlaceholder: 'linear-gradient(135deg, #f0e6d3 0%, #c8882a 100%)',
+    imageAlt: 'Prebonded U-Tip Fusion Extensions',
+    imagePlaceholder: 'linear-gradient(135deg, #2b1b12 0%, #78695d 100%)',
   },
+
+  // 3. Genius Wefts
   {
-    id: 'aftercare-keratin-mask',
-    categoryId: 'aftercare',
-    name: 'Keratin Repair Mask',
-    tagline: 'Protein-packed. Silk-smooth.',
+    id: 'ext-genius-weft-pro',
+    department: 'extensions',
+    categoryId: 'genius-wefts',
+    name: 'Ultra-Flat Seamless Genius Weft',
+    tagline: 'Cut anywhere. Zero shedding. Zero return hair.',
     description:
-      'An intensive 10-minute keratin treatment mask that reconstructs the hair cortex and seals the cuticle on extension hair. Formaldehyde-free formula with hydrolysed silk proteins and Panthenol for slip and softness. Extends the life of your extensions and reduces styling time. 250ml.',
-    basePrice: 2800,
+      'The modern evolution of hair wefts. Combines the ultra-thin, scalp-hugging profile of hand-tied wefts with the durability of machine wefts. Can be cut anywhere along the track without unravelling or shedding. No "mustache" return hair to irritate the client\'s scalp.',
+    basePrice: 13500, // €135.00
     currency: 'EUR',
+    availableShades: [
+      'ebony',
+      'raven',
+      'dark-brown',
+      'chocolate-brown',
+      'honey-blonde',
+      'champagne-blonde',
+      'platinum',
+      'balayage-caramel',
+      'balayage-ash',
+    ],
+    availableLengths: [16, 18, 20, 22, 24],
     specs: {
-      volume: '250ml',
-      material: 'Keratin, Hydrolysed Silk, Panthenol',
-      coverage: '20–25 applications',
-      application: '10 min — rinse off',
+      material: '100% Double Drawn European Remy Hair',
+      weight: '100g per weft pack',
+      quantity: '1 continuous 36" micro-seam weft',
+      application: 'Beaded row, braided track, or sew-in installation',
     },
-    imageAlt: 'Keratin Repair Hair Mask',
-    imagePlaceholder: 'linear-gradient(135deg, #d4b483 0%, #8b5e2a 100%)',
+    badge: 'bestseller',
+    featured: true,
+    imageAlt: 'Ultra-Flat Seamless Genius Weft',
+    imagePlaceholder: 'linear-gradient(135deg, #110b08 0%, #e8dcbe 80%, #3d2518 100%)',
   },
   {
-    id: 'aftercare-bond-strengthener',
-    categoryId: 'aftercare',
-    name: 'Bond Protector Leave-In Spray',
-    tagline: 'Shield bonds. Extend wear.',
+    id: 'ext-genius-weft-heavy',
+    department: 'extensions',
+    categoryId: 'genius-wefts',
+    name: 'Genius Weft Double-Density Edition',
+    tagline: 'Maximum weight on the thinnest micro-track.',
     description:
-      'A lightweight leave-in spray that acts as a barrier around tape and keratin bonds, preventing moisture and oil ingress which can cause premature bond failure. Spray on damp hair from mid-length to ends — keep clear of the scalp. Heat protectant up to 230°C. 150ml.',
-    basePrice: 1900,
+      '150 grams of thick double drawn hair compressed onto an ultra-slim 0.8mm silicone-reinforced track. Ideal for creating dramatic transformations on thick hair with fewer track rows.',
+    basePrice: 17500,
     currency: 'EUR',
+    availableShades: ['ebony', 'dark-brown', 'honey-blonde', 'champagne-blonde', 'platinum'],
+    availableLengths: [20, 22, 24],
     specs: {
-      volume: '150ml',
-      material: 'Silicone-free polymer shield, UV filters',
-      application: 'Leave-in — apply to damp hair',
+      material: 'Double Drawn Virgin Grade Remy Hair',
+      weight: '150g mega weft',
+      quantity: '1 heavy-density weft',
+      application: 'Multi-bead track install',
     },
     badge: 'new',
-    imageAlt: 'Bond Protector Leave-In Spray',
-    imagePlaceholder: 'linear-gradient(135deg, #e8dcc8 0%, #7a7060 100%)',
-  },
-  {
-    id: 'aftercare-extension-oil',
-    categoryId: 'aftercare',
-    name: 'Silk Serum Extension Oil',
-    tagline: 'The finish that lasts.',
-    description:
-      'Ultra-fine serum oil blending Argan, Marula, and Squalane to deliver mirror shine without weight or greasy residue. Specifically formulated to avoid contact with extension bonds while nourishing mid-lengths and ends. A few drops smooth frizz and flyaways for a polished, salon-ready finish.',
-    basePrice: 2100,
-    currency: 'EUR',
-    specs: {
-      volume: '50ml',
-      material: 'Argan oil, Marula oil, Squalane',
-      application: 'Apply to dry ends — avoid scalp and bonds',
-    },
-    imageAlt: 'Silk Serum Extension Oil',
-    imagePlaceholder: 'linear-gradient(135deg, #c8882a 0%, #f0e6d3 100%)',
+    imageAlt: 'Genius Weft Double-Density Edition',
+    imagePlaceholder: 'linear-gradient(135deg, #1f1610 0%, #8a5933 100%)',
   },
 
-  // ── SALON TOOLS ───────────────────────────────────────────────────────────
+  // 4. Sew Ins
   {
-    id: 'tool-fusion-wand-pro',
-    categoryId: 'salon-tools',
-    name: 'Pro Fusion Wand — Dual Temperature',
-    tagline: 'Precision heat. Zero guesswork.',
+    id: 'ext-sew-in-classic',
+    department: 'extensions',
+    categoryId: 'sew-ins',
+    name: 'Classic Machine Sew-In Weft',
+    tagline: 'Heavy-duty volume for professional braided rows.',
     description:
-      'Professional-grade fusion wand with dual temperature settings (150°C for nano/flat-tip and 165°C for U-tip/standard keratin). Teflon-coated tip prevents adhesive residue build-up. Ergonomic grip with 360° rotating cable for fatigue-free all-day use. Includes protective carry case and silicone finger guards.',
-    basePrice: 8500,
+      'Traditional triple-stitched machine weft engineered for strength, longevity, and high density. Built to withstand daily brushing, heat styling, and salon color work without shedding. The gold standard for classic sew-in weaves and beaded row methods.',
+    basePrice: 11500, // €115.00
     currency: 'EUR',
+    availableShades: [
+      'ebony',
+      'raven',
+      'dark-brown',
+      'chocolate-brown',
+      'warm-auburn',
+      'honey-blonde',
+      'champagne-blonde',
+      'platinum',
+      'balayage-ash',
+    ],
+    availableLengths: [16, 18, 20, 22, 24],
     specs: {
-      material: 'Professional fusion wand — Teflon-coated',
-      application: '150°C / 165°C dual setting',
+      material: '100% Premium Remy Human Hair',
+      weight: '120g salon pack',
+      quantity: '1 continuous reinforced weft track',
+      application: 'Braided sew-in, Hollywood weave, or beaded row',
+    },
+    badge: 'professional',
+    featured: true,
+    imageAlt: 'Classic Machine Sew-In Weft',
+    imagePlaceholder: 'linear-gradient(135deg, #2b1b12 0%, #3d2518 50%, #d8b98b 100%)',
+  },
+  {
+    id: 'ext-sew-in-hand-tied',
+    department: 'extensions',
+    categoryId: 'sew-ins',
+    name: 'Artisan Hand-Tied Sew-In Wefts',
+    tagline: 'Delicate craftsmanship for ultra-gentle layering.',
+    description:
+      'Hand-crafted individual wefts bundled for stacking. Extremely pliable and delicate on sensitive scalps. Stacks seamlessly up to 4 wefts per beaded row without tension.',
+    basePrice: 14500,
+    currency: 'EUR',
+    availableShades: ['ebony', 'chocolate-brown', 'honey-blonde', 'champagne-blonde', 'platinum', 'balayage-caramel'],
+    availableLengths: [18, 20, 22],
+    specs: {
+      material: '100% Pure Virgin Human Hair',
+      weight: '100g bundle (8 x 12.5g wefts)',
+      quantity: '8 pre-cut hand-tied wefts',
+      application: 'Hand-tied row sew-in (do not cut tracks)',
     },
     badge: 'trade-exclusive',
-    featured: true,
-    imageAlt: 'Pro Fusion Wand Dual Temperature',
-    imagePlaceholder: 'linear-gradient(135deg, #2d1a0a 0%, #1a0a00 100%)',
+    imageAlt: 'Artisan Hand-Tied Sew-In Wefts',
+    imagePlaceholder: 'linear-gradient(135deg, #110b08 0%, #c29759 100%)',
   },
+
+  // =========================================================================
+  // EYELASH PRODUCTS (Each available in C Curl and D Curl)
+  // =========================================================================
+
+  // 1. Fairy Lashes
   {
-    id: 'tool-tape-removal-solution',
-    categoryId: 'salon-tools',
-    name: 'Tape Bond Remover Solution',
-    tagline: 'Effortless release. Zero damage.',
+    id: 'lash-fairy-pro',
+    department: 'lashes',
+    categoryId: 'fairy-lashes',
+    name: 'Pro Fairy Wispy Lashes',
+    tagline: 'Multi-length spikes for fairy & manga styling.',
     description:
-      'Clinical-strength bond dissolver that breaks down tape adhesive in under 60 seconds without tugging or causing mechanical damage to natural hair. Acetone-free, alcohol-based formula that evaporates cleanly without leaving residue. 100ml professional applicator bottle for precise dispensing.',
-    basePrice: 1600,
+      'Spiked, textured wispy lashes engineered with staggered length geometry for the viral fairy, manga, and wet-look salon sets. Feather-light Korean PBT synthetic silk gives multi-dimensional texture without weighing down delicate natural lashes. Available in precision C and D curls.',
+    basePrice: 1850, // €18.50
     currency: 'EUR',
+    availableCurls: ['C Curl', 'D Curl'],
     specs: {
-      volume: '100ml',
-      material: 'Acetone-free, Alcohol-based solvent',
-      application: 'Apply with applicator — wait 60 seconds',
-    },
-    imageAlt: 'Tape Bond Remover Solution',
-    imagePlaceholder: 'linear-gradient(135deg, #f0e6d3 0%, #d4b483 50%, #8b5e2a 100%)',
-  },
-  {
-    id: 'tool-sectioning-clips',
-    categoryId: 'salon-tools',
-    name: 'Extension Sectioning Clip Set',
-    tagline: 'The professional\'s precision tool.',
-    description:
-      'Set of 24 professional-grade sectioning clips engineered for hair extension application. Duck-bill and butterfly clip varieties for clean partings and tension-free sectioning. Matte finish — no slipping on processed hair. Rust-proof stainless steel with high-tension spring action that won\'t fatigue over time.',
-    basePrice: 1200,
-    currency: 'EUR',
-    specs: {
-      quantity: '24 clips (12 duck-bill + 12 butterfly)',
-      material: 'Stainless steel — matte finish',
-    },
-    imageAlt: 'Extension Sectioning Clip Set',
-    imagePlaceholder: 'linear-gradient(135deg, #7a7060 0%, #2d1a0a 100%)',
-  },
-  {
-    id: 'tool-extension-brush',
-    categoryId: 'salon-tools',
-    name: 'Loop Brush — Extension Safe',
-    tagline: 'Detangles. Never damages.',
-    description:
-      'Specialist loop-bristle brush designed to glide through extension hair without snagging or stressing the bond attachment point. The flexible loop tips flex around bonds and micro-rings, delivering smooth detangling from tip to root. Cushioned base absorbs pressure to prevent pulling. Perfect for daily brushing and blending.',
-    basePrice: 1400,
-    currency: 'EUR',
-    specs: {
-      material: 'Loop nylon bristles — cushioned base',
-      application: 'Daily use — suitable for all extension types',
+      curl: 'C Curl (natural lift) & D Curl (dramatic volume) available',
+      thickness: '0.07mm ultra-fine spikes with 0.05mm base lashes',
+      lengths: '8mm to 15mm multi-length mixed salon tray',
+      material: 'Cruelty-Free Korean PBT Synthetic Silk',
+      tray: '16 foil-back lines (zero residue on lash tile)',
     },
     badge: 'bestseller',
-    imageAlt: 'Loop Brush Extension Safe',
-    imagePlaceholder: 'linear-gradient(135deg, #c8882a 0%, #3d1f0d 100%)',
+    featured: true,
+    imageAlt: 'Pro Fairy Wispy Lashes (C & D Curl)',
+    imagePlaceholder: 'linear-gradient(135deg, #18181b 0%, #3f3f46 60%, #a1a1aa 100%)',
+  },
+  {
+    id: 'lash-fairy-matte-black',
+    department: 'lashes',
+    categoryId: 'fairy-lashes',
+    name: 'Velvet Fairy Wispy Tray',
+    tagline: 'Ultra-matte deep pitch finish.',
+    description:
+      'Engineered with an ultra-matte, non-reflective velvety black pigment. Designed for lash artists creating textured, layered sets with pronounced spike focal points. Holds true curl shape even in high humidity.',
+    basePrice: 1950,
+    currency: 'EUR',
+    availableCurls: ['C Curl', 'D Curl'],
+    specs: {
+      curl: 'C & D Curl heat-treated curvature',
+      thickness: '0.07mm wispy spikes',
+      lengths: 'Mixed tray: 9mm, 11mm, 13mm, 15mm spikes',
+      material: 'Deep Pitch Velvet PBT',
+      tray: '16 lines with silver foil backing',
+    },
+    badge: 'new',
+    imageAlt: 'Velvet Fairy Wispy Tray',
+    imagePlaceholder: 'linear-gradient(135deg, #09090b 0%, #27272a 100%)',
+  },
+
+  // 2. Russian Lashes
+  {
+    id: 'lash-russian-volume',
+    department: 'lashes',
+    categoryId: 'russian-lashes',
+    name: 'Luxury Russian Volume Lashes',
+    tagline: 'Feather-light fans from 3D to 8D density.',
+    description:
+      'Dense, velvety, pitch-black Russian volume lash trays engineered for handmade fanning and pinching techniques. Ultra-fine micro-fibers allow up to 8D fans while remaining completely weightless on the natural lash. Deep true black with no blue or green undertones.',
+    basePrice: 2100, // €21.00
+    currency: 'EUR',
+    availableCurls: ['C Curl', 'D Curl'],
+    specs: {
+      curl: 'C Curl (classic sweep) & D Curl (intense eye-opening)',
+      thickness: '0.03mm / 0.05mm ultra-fine volume grade',
+      lengths: 'Mixed 8mm–15mm tray (16 lines)',
+      material: 'Micro-Pore Synthetic PBT Silk',
+      tray: 'Low-tack 2mm orange strip for clean fan pickup',
+    },
+    badge: 'bestseller',
+    featured: true,
+    imageAlt: 'Luxury Russian Volume Lashes (C & D Curl)',
+    imagePlaceholder: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #000000 100%)',
+  },
+  {
+    id: 'lash-russian-mega',
+    department: 'lashes',
+    categoryId: 'russian-lashes',
+    name: 'Mega Volume Russian Lash Tray',
+    tagline: '0.03mm featherweight for 10D+ blackout glam.',
+    description:
+      'The ultimate lash for clients demanding maximum drama and dark lash-line coverage. Ultra-pliable 0.03mm fibers fan out like butter with zero resistance and hold firm in both C and D curls.',
+    basePrice: 2250,
+    currency: 'EUR',
+    availableCurls: ['C Curl', 'D Curl'],
+    specs: {
+      curl: 'C & D Curl precision retention',
+      thickness: '0.03mm featherweight',
+      lengths: 'Single length trays: 10mm, 12mm, 14mm, 16mm available',
+      material: 'High-Density Dark Matte PBT',
+      tray: '16 rows foil peel backing',
+    },
+    badge: 'professional',
+    imageAlt: 'Mega Volume Russian Lash Tray',
+    imagePlaceholder: 'linear-gradient(135deg, #020617 0%, #0f172a 100%)',
+  },
+
+  // 3. Classic Lashes
+  {
+    id: 'lash-classic-individual',
+    department: 'lashes',
+    categoryId: 'classic-lashes',
+    name: 'Signature Classic 1:1 Lashes',
+    tagline: 'Timeless mascara-effect individual extension.',
+    description:
+      'Crisp, clean single-strand classic lashes for the 1:1 application technique. Tapered at the top 1/3 of the lash to emulate natural human lash anatomy with rich glossy depth. Strong, consistent curl retention in C and D curl options.',
+    basePrice: 1650, // €16.50
+    currency: 'EUR',
+    availableCurls: ['C Curl', 'D Curl'],
+    specs: {
+      curl: 'C Curl (natural soft curve) & D Curl (dramatic open-eye)',
+      thickness: '0.15mm natural lash diameter',
+      lengths: '8mm to 15mm mixed length tray',
+      material: 'Laser-Cut Korean Synthetic Silk',
+      tray: '16 lines, easy-peel adhesive strip',
+    },
+    badge: 'professional',
+    featured: true,
+    imageAlt: 'Signature Classic 1:1 Lashes (C & D Curl)',
+    imagePlaceholder: 'linear-gradient(135deg, #1c1917 0%, #292524 60%, #44403c 100%)',
+  },
+  {
+    id: 'lash-classic-flat',
+    department: 'lashes',
+    categoryId: 'classic-lashes',
+    name: 'Cashmere Flat Split-Tip Classic Lashes',
+    tagline: 'Oval base with split tips for double the volume.',
+    description:
+      'Innovative flat ellipse base hugs the natural lash with superior retention while weighing half as much as a standard round lash. Split-tip technology produces an illusion of increased density with a cashmere-soft touch.',
+    basePrice: 1850,
+    currency: 'EUR',
+    availableCurls: ['C Curl', 'D Curl'],
+    specs: {
+      curl: 'C & D Curl long-lasting heat lock',
+      thickness: '0.15mm weight (feels like 0.07mm)',
+      lengths: '8mm–14mm mixed tray',
+      material: 'Cashmere-Soft Ellipse PBT',
+      tray: '16 rows on foil strip',
+    },
+    badge: 'new',
+    imageAlt: 'Cashmere Flat Split-Tip Classic Lashes',
+    imagePlaceholder: 'linear-gradient(135deg, #18181b 0%, #27272a 100%)',
+  },
+
+  // 4. Ezcurl Lashes
+  {
+    id: 'lash-ezcurl-fast-fan',
+    department: 'lashes',
+    categoryId: 'ezcurl-lashes',
+    name: 'Ezcurl Rapid Auto-Blooming Lashes',
+    tagline: 'Perfect blooming fans in seconds. Zero splitting.',
+    description:
+      'Revolutionary rapid-fan technology with a magnetic micro-adhesive root that locks the base together the moment you pick up the lashes. Stylists create symmetrical 3D to 6D fans effortlessly in half the normal appointment time. Guaranteed curl hold in C Curl and D Curl.',
+    basePrice: 1950, // €19.50
+    currency: 'EUR',
+    availableCurls: ['C Curl', 'D Curl'],
+    specs: {
+      curl: 'C Curl & D Curl heat-sealed curvature',
+      thickness: '0.05mm / 0.07mm rapid fanning',
+      lengths: '8mm to 15mm mixed tray (16 lines)',
+      material: 'Memory-Flex Korean PBT Silk',
+      tray: 'Double-row sticky root strip prevents root split',
+    },
+    badge: 'bestseller',
+    featured: true,
+    imageAlt: 'Ezcurl Rapid Auto-Blooming Lashes (C & D Curl)',
+    imagePlaceholder: 'linear-gradient(135deg, #09090b 0%, #18181b 50%, #3f3f46 100%)',
+  },
+  {
+    id: 'lash-ezcurl-express',
+    department: 'lashes',
+    categoryId: 'ezcurl-lashes',
+    name: 'Ezcurl Speed-Lash Salon Tray',
+    tagline: 'High-speed salon turnover with flawless geometry.',
+    description:
+      'Designed specifically for high-volume commercial salons. Cuts Russian volume appointment times by up to 45 minutes while delivering dense, fluffy, uniform results. Available in both open-eye C Curl and dramatic D Curl.',
+    basePrice: 2050,
+    currency: 'EUR',
+    availableCurls: ['C Curl', 'D Curl'],
+    specs: {
+      curl: 'C & D Curl permanent autoclave cure',
+      thickness: '0.07mm volume grade',
+      lengths: '8mm–14mm mixed tray (16 lines)',
+      material: 'Matte-Black Auto-Fan PBT',
+      tray: 'Foil-backed anti-static strip',
+    },
+    badge: 'professional',
+    imageAlt: 'Ezcurl Speed-Lash Salon Tray',
+    imagePlaceholder: 'linear-gradient(135deg, #111827 0%, #1f2937 100%)',
   },
 ];
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
+// ─── Helpers ────────────────────────────────────────────────────────────────
+
+export function formatPrice(minorUnits: number, currency: 'EUR' | 'GBP' = 'EUR'): string {
+  return new Intl.NumberFormat(currency === 'EUR' ? 'en-IE' : 'en-GB', {
+    style: 'currency',
+    currency,
+  }).format(minorUnits / 100);
+}
+
+export function getPriceForLength(product: Product, length: LengthInches): number {
+  const opt = lengthOptions.find((l) => l.inches === length);
+  return product.basePrice + (opt?.priceModifier ?? 0);
+}
 
 export function getShadeById(id: ShadeId): Shade | undefined {
   return shades.find((s) => s.id === id);
+}
+
+export function getCategoryById(id: CategoryId): Category | undefined {
+  return categories.find((c) => c.id === id);
 }
 
 export function getProductsByCategory(categoryId: CategoryId): Product[] {
   return products.filter((p) => p.categoryId === categoryId);
 }
 
-export function getFeaturedProducts(): Product[] {
-  return products.filter((p) => p.featured);
-}
-
-/** Format minor units to display price string, e.g. 8900 → "€89.00" */
-export function formatPrice(minorUnits: number, currency: 'EUR' | 'GBP' = 'EUR'): string {
-  const symbol = currency === 'EUR' ? '€' : '£';
-  const major = minorUnits / 100;
-  return `${symbol}${major.toFixed(2)}`;
-}
-
-/** Compute total price for selected length */
-export function getPriceForLength(product: Product, inches: LengthInches): number {
-  const modifier = lengthOptions.find((l) => l.inches === inches)?.priceModifier ?? 0;
-  return product.basePrice + modifier;
+export function getProductsByDepartment(department: Department): Product[] {
+  return products.filter((p) => p.department === department);
 }

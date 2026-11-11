@@ -5,6 +5,7 @@ import {
   Product,
   ShadeId,
   LengthInches,
+  LashCurl,
   formatPrice,
   getPriceForLength,
   lengthOptions,
@@ -15,30 +16,35 @@ import ShadeSelector from './ShadeSelector';
 interface ProductModalProps {
   product: Product | null;
   onClose: () => void;
-  onAddToCart?: (product: Product, shade: ShadeId | null, length: LengthInches | null) => void;
+  onAddToCart?: (
+    product: Product,
+    shade: ShadeId | null,
+    length: LengthInches | null,
+    curl: LashCurl | null
+  ) => void;
 }
 
 const BADGE_LABELS: Record<string, string> = {
   bestseller: 'Bestseller',
-  new: 'New',
-  professional: 'Professional',
+  new: 'New Arrival',
+  professional: 'Trade Pro',
   'trade-exclusive': 'Trade Exclusive',
 };
 
 export default function ProductModal({ product, onClose, onAddToCart }: ProductModalProps) {
   const [selectedShade, setSelectedShade] = useState<ShadeId | null>(null);
   const [selectedLength, setSelectedLength] = useState<LengthInches | null>(null);
+  const [selectedCurl, setSelectedCurl] = useState<LashCurl | null>(null);
   const [added, setAdded] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
 
   // Reset selections when product changes
   useEffect(() => {
     if (product) {
       setSelectedShade(product.availableShades?.[0] ?? null);
       setSelectedLength(product.availableLengths?.[0] ?? null);
+      setSelectedCurl(product.availableCurls?.[0] ?? null);
       setAdded(false);
-      // Delay focus to after animation
       setTimeout(() => closeRef.current?.focus(), 100);
     }
   }, [product]);
@@ -60,7 +66,9 @@ export default function ProductModal({ product, onClose, onAddToCart }: ProductM
     } else {
       document.body.style.overflow = '';
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [product]);
 
   if (!product) return null;
@@ -71,141 +79,114 @@ export default function ProductModal({ product, onClose, onAddToCart }: ProductM
 
   const hasLengths = product.availableLengths && product.availableLengths.length > 0;
   const hasShades = product.availableShades && product.availableShades.length > 0;
+  const hasCurls = product.availableCurls && product.availableCurls.length > 0;
 
   const handleAddToCart = () => {
-    onAddToCart?.(product, selectedShade, selectedLength);
+    onAddToCart?.(product, selectedShade, selectedLength, selectedCurl);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-sm"
     >
-      {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-stone-950/60 backdrop-blur-sm"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Panel */}
-      <div
-        ref={dialogRef}
-        className="relative z-10 flex flex-col lg:flex-row w-full max-w-4xl max-h-[92vh] bg-white overflow-hidden shadow-2xl"
+        className="relative w-full max-w-2xl bg-white border border-stone-300 shadow-2xl max-h-[90vh] overflow-y-auto"
+        style={{ borderRadius: 0 }}
       >
-        {/* Close */}
+        {/* Close button */}
         <button
           ref={closeRef}
           onClick={onClose}
-          aria-label="Close product details"
-          className="
-            absolute top-4 right-4 z-20 h-8 w-8 flex items-center justify-center
-            text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-full
-            transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700
-          "
+          className="absolute top-4 right-4 z-10 p-2 text-stone-500 hover:text-stone-900 bg-white/90 rounded-full transition-colors"
+          aria-label="Close modal"
         >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
-        {/* Image panel */}
+        {/* Modal Header Image */}
         <div
-          className="relative h-56 lg:h-auto lg:w-5/12 flex-shrink-0"
+          className="h-64 w-full relative p-6 flex flex-col justify-between"
           style={{ background: product.imagePlaceholder }}
-          aria-hidden="true"
         >
-          {/* Shade bar along the bottom */}
+          <div className="flex gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-white/90 bg-black/60 px-3 py-1">
+              {product.department === 'lashes' ? 'Professional Eyelash Collection' : 'Human Hair Extensions'}
+            </span>
+            {product.badge && (
+              <span className="text-[11px] font-semibold tracking-widest uppercase text-amber-200 bg-amber-950/80 px-3 py-1">
+                {BADGE_LABELS[product.badge]}
+              </span>
+            )}
+          </div>
           {hasShades && selectedShade && (
-            <div
-              className="absolute bottom-0 left-0 w-full h-2 transition-colors duration-300"
-              style={{ backgroundColor: getShadeById(selectedShade)?.hex }}
-            />
-          )}
-
-          {product.badge && (
-            <div className="absolute top-4 left-4 px-3 py-1 text-[10px] font-semibold tracking-widest uppercase bg-stone-900 text-amber-300">
-              {BADGE_LABELS[product.badge]}
+            <div className="bg-black/60 backdrop-blur-sm text-white px-3 py-1.5 self-start text-xs flex items-center gap-2">
+              <span
+                className="w-3 h-3 rounded-full border border-white/50"
+                style={{ backgroundColor: getShadeById(selectedShade)?.hex }}
+              />
+              <span>{getShadeById(selectedShade)?.name}</span>
             </div>
           )}
         </div>
 
-        {/* Detail panel */}
-        <div className="flex flex-col flex-1 overflow-y-auto p-6 lg:p-8 gap-5">
+        {/* Modal Details */}
+        <div className="p-6 md:p-8 space-y-6">
           <div>
-            <h2
-              id="modal-title"
-              className="font-display text-xl font-semibold text-stone-900 tracking-tight leading-snug"
-            >
+            <h2 id="modal-title" className="font-display text-2xl font-semibold text-stone-900">
               {product.name}
             </h2>
-            <p className="mt-1 text-sm text-stone-500 italic">{product.tagline}</p>
-          </div>
-
-          <p className="text-sm text-stone-600 leading-relaxed">{product.description}</p>
-
-          {/* Specs */}
-          <div className="bg-stone-50 border border-stone-100 p-4 space-y-1.5">
-            <h3 className="font-display text-[10px] uppercase tracking-widest text-stone-400 mb-2">
-              Specifications
-            </h3>
-            {Object.entries(product.specs)
-              .filter(([, v]) => v)
-              .map(([key, value]) => (
-                <div key={key} className="flex gap-3 text-xs">
-                  <span className="w-28 flex-shrink-0 text-stone-400 capitalize">
-                    {key.replace(/([A-Z])/g, ' $1').trim()}
-                  </span>
-                  <span className="text-stone-700">{value}</span>
-                </div>
-              ))}
-          </div>
-
-          {/* Shade selector */}
-          {hasShades && (
-            <div className="space-y-2">
-              <ShadeSelector
-                availableShades={product.availableShades!}
-                selectedShade={selectedShade}
-                onChange={setSelectedShade}
-                compact={false}
-              />
+            <p className="text-sm text-stone-500 italic mt-1">{product.tagline}</p>
+            <div className="text-2xl font-display font-semibold text-stone-900 mt-3">
+              {formatPrice(displayPrice, product.currency)}
+              {hasLengths && selectedLength && (
+                <span className="text-sm font-normal text-stone-400 font-mono ml-2">
+                  ({selectedLength}" Length)
+                </span>
+              )}
+              {hasCurls && selectedCurl && (
+                <span className="text-sm font-medium text-amber-800 ml-2">
+                  ({selectedCurl})
+                </span>
+              )}
             </div>
-          )}
+          </div>
 
-          {/* Length selector */}
-          {hasLengths && (
-            <div className="space-y-2">
-              <span className="font-display text-xs uppercase tracking-widest text-stone-500">
-                Length
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {product.availableLengths!.map((inches) => {
-                  const isSelected = selectedLength === inches;
-                  const opt = lengthOptions.find((l) => l.inches === inches);
-                  const price = getPriceForLength(product, inches);
+          <p className="text-sm text-stone-600 leading-relaxed font-body">
+            {product.description}
+          </p>
+
+          {/* Eyelash Curl selection */}
+          {hasCurls && (
+            <div className="p-4 bg-stone-50 border border-stone-200 space-y-2">
+              <label className="text-xs font-semibold tracking-wider uppercase text-stone-700 block">
+                Select Curl Profile (Crucial for styling):
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                {product.availableCurls!.map((curl) => {
+                  const isSelected = selectedCurl === curl;
                   return (
                     <button
-                      key={inches}
-                      onClick={() => setSelectedLength(inches)}
-                      aria-pressed={isSelected}
-                      className={`
-                        flex flex-col items-center px-3.5 py-2 border text-xs tracking-wide transition-all duration-150
-                        focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700
-                        ${isSelected
-                          ? 'border-stone-900 bg-stone-900 text-amber-100'
-                          : 'border-stone-300 text-stone-600 hover:border-stone-600'
-                        }
-                      `}
+                      key={curl}
+                      onClick={() => setSelectedCurl(curl)}
+                      className={`p-3 text-left border transition-all ${
+                        isSelected
+                          ? 'border-stone-900 bg-white ring-2 ring-stone-900 text-stone-900 font-medium'
+                          : 'border-stone-200 bg-white/70 text-stone-600 hover:border-stone-400'
+                      }`}
                     >
-                      <span className="font-semibold">{opt?.label ?? `${inches}"`}</span>
-                      <span className={`text-[10px] mt-0.5 ${isSelected ? 'text-amber-300' : 'text-stone-400'}`}>
-                        {formatPrice(price, product.currency)}
-                      </span>
+                      <div className="text-sm font-semibold">{curl}</div>
+                      <div className="text-xs text-stone-500 mt-0.5">
+                        {curl === 'C Curl'
+                          ? 'Natural, soft upward curve — universal favorite'
+                          : 'Dramatic, wide-awake curve — maximum eye lift'}
+                      </div>
                     </button>
                   );
                 })}
@@ -213,46 +194,90 @@ export default function ProductModal({ product, onClose, onAddToCart }: ProductM
             </div>
           )}
 
-          {/* Price + CTA */}
-          <div className="mt-auto pt-4 border-t border-stone-100 flex items-center justify-between gap-4">
-            <div>
-              <div className="text-2xl font-display font-semibold text-stone-900 tracking-tight">
-                {formatPrice(displayPrice, product.currency)}
+          {/* Hair Extension Shade selection */}
+          {hasShades && (
+            <div className="space-y-2">
+              <div className="flex justify-between items-baseline">
+                <span className="text-xs font-semibold tracking-wider uppercase text-stone-700">
+                  Select Shade:
+                </span>
+                {selectedShade && (
+                  <span className="text-xs text-stone-500 font-mono">
+                    {getShadeById(selectedShade)?.name} — {getShadeById(selectedShade)?.description}
+                  </span>
+                )}
               </div>
-              {hasLengths && selectedLength && (
-                <div className="text-xs text-stone-400 mt-0.5">
-                  {selectedLength}" length
-                  {hasShades && selectedShade && ` · ${getShadeById(selectedShade)?.name}`}
-                </div>
-              )}
+              <ShadeSelector
+                availableShades={product.availableShades!}
+                selectedShade={selectedShade}
+                onChange={setSelectedShade}
+              />
             </div>
+          )}
 
+          {/* Hair Extension Length selection */}
+          {hasLengths && (
+            <div className="space-y-2">
+              <span className="text-xs font-semibold tracking-wider uppercase text-stone-700 block">
+                Select Length:
+              </span>
+              <div className="grid grid-cols-5 gap-2">
+                {product.availableLengths!.map((inches) => {
+                  const isSelected = selectedLength === inches;
+                  const opt = lengthOptions.find((l) => l.inches === inches);
+                  return (
+                    <button
+                      key={inches}
+                      onClick={() => setSelectedLength(inches)}
+                      className={`py-2 text-center border text-xs font-semibold transition-all ${
+                        isSelected
+                          ? 'border-stone-900 bg-stone-900 text-amber-100'
+                          : 'border-stone-200 text-stone-600 hover:border-stone-400'
+                      }`}
+                    >
+                      <div>{opt?.label ?? `${inches}"`}</div>
+                      <div className="text-[10px] text-stone-400 mt-0.5">
+                        {opt?.priceModifier === 0 ? 'Base' : `+€${(opt?.priceModifier ?? 0) / 100}`}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Specifications Table */}
+          <div className="border-t border-stone-200 pt-4">
+            <h4 className="text-xs font-semibold tracking-wider uppercase text-stone-700 mb-3">
+              Salon Specifications
+            </h4>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+              {Object.entries(product.specs).map(([key, value]) => (
+                <div key={key} className="border-b border-stone-100 pb-1">
+                  <dt className="text-stone-400 capitalize">{key}:</dt>
+                  <dd className="text-stone-800 font-medium mt-0.5">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Actions */}
+          <div className="flex gap-4 pt-4 border-t border-stone-200">
             <button
               onClick={handleAddToCart}
-              className={`
-                flex items-center gap-2 px-6 py-3 text-xs font-semibold tracking-widest uppercase
-                transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700
-                ${added
-                  ? 'bg-emerald-800 text-emerald-100'
-                  : 'bg-stone-900 text-amber-100 hover:bg-amber-800 active:scale-95'
-                }
-              `}
+              className={`flex-1 py-3.5 px-6 text-xs font-semibold tracking-widest uppercase transition-all duration-200 ${
+                added
+                  ? 'bg-emerald-800 text-white'
+                  : 'bg-stone-900 text-amber-100 hover:bg-amber-800'
+              }`}
             >
-              {added ? (
-                <>
-                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                  Added
-                </>
-              ) : (
-                <>
-                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-                  </svg>
-                  Add to Bag
-                </>
-              )}
+              {added ? 'Added to Bag ✓' : `Add to Bag · ${formatPrice(displayPrice, product.currency)}`}
+            </button>
+            <button
+              onClick={onClose}
+              className="py-3.5 px-6 text-xs tracking-widest uppercase border border-stone-300 text-stone-700 hover:border-stone-900 transition-colors"
+            >
+              Close
             </button>
           </div>
         </div>

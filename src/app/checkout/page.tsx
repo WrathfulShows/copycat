@@ -66,9 +66,9 @@ function OrderSummary() {
               <span className="font-display font-medium text-ash-900 text-base truncate block">
                 {item.name}
               </span>
-              {(item.shade || item.length) && (
+              {(item.shade || item.length || item.curl) && (
                 <span className="text-ash-500 text-xs font-body block mt-0.5 tracking-wide">
-                  {[item.shade, item.length].filter(Boolean).join(' · ')}
+                  {[item.shade, item.length, item.curl].filter(Boolean).join(' · ')}
                 </span>
               )}
               <span className="text-ash-400 text-xs font-body">Qty: {item.quantity}</span>
