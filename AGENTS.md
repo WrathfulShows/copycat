@@ -1,46 +1,51 @@
-# AGENTS.md — Copycat Hair Extensions
+# AGENTS.md — CopyCat Hair Extensions
 
 ## Brand
-- Name: Copycat Hair Extensions
-- Products: human hair extensions + lashes. Layout ideas ONLY from foxylocks.com and hickenbick-hair.com. Do NOT copy their text, images, or branding.
-- Colours: white, black, orange. Black text on orange buttons for contrast.
+- Name: CopyCat Hair Extensions. Trade/wholesale supplier to salons and stylists in Ireland & the UK.
+- Products: human hair extensions (injection tapes, prebonds, genius wefts, sew-ins) and lashes (fairy, russian, classic, ezcurl in C & D curl).
+- Layout inspiration ONLY from solosalonsupplies.ie and similar trade suppliers. Never copy their text, images or branding.
+- Palette: ivory / mocha / ash (see `tailwind.config.js`). Display font Cormorant Garamond, body font Jost.
+- Currency is EUR, amounts always in minor units (cents). GBP is not priced yet — do not invent GBP prices.
 
 ## Stack
-- Next.js (App Router), TypeScript, Tailwind, Node 22.
-- Currency EUR, amounts in minor units. Prices include VAT (owner to confirm).
+- Next.js App Router, TypeScript, Tailwind. Node 20+ locally; target Node 22.
+- Target stack after the planned upgrade: Next 16, React 19, Tailwind 4. Do not add new deps pinned to Next 14 patterns.
+- No new dependency, MCP server or model provider without asking first.
 
 ## Source of truth
-- `lib/catalog.ts` is the ONLY source of truth for products/prices/stock.
-  - Hair: keratin bonds, sew-ins, tapes, micro beads, nano beads. Sizes 17" and 22" (own price each) + 14 shades with real photos (`/shades/*.webp`). Shade choice swaps main image; 2nd gallery image is the palette SVG. Swatches built from hex. OOS variants exist (e.g. sew-ins 17"/Jet Black).
-  - Lashes: fairy, russian, classic. Sizes 5C, 5D, 6C, 6D. No shades (russian 6D OOS).
-  - `stockFor()` gives baseline stock; server subtracts reserved units from the order store.
-- `lib/config.ts`: allowed countries, per-country shipping rates, free-shipping threshold, launch discount (code/expiry/maxUses), provider selection.
-- `lib/pricing.ts`: pure subtotal → discount → shipping → total quote (shared client/server).
-- Cart: React context + localStorage; line = product + size + shade.
+- `src/data/products.ts` is the ONLY source of truth for products, variants, shades, lengths, curls and prices.
+- Prices are server-recomputed on checkout from this file. Never trust a price sent by the browser.
+- Product imagery lives in `public/shades/`, `public/lashes/`. Every product/shade must resolve to a real image file.
+- Free shipping threshold and shipping rates are config, not literals in components.
 
-## Checkout / payments (provider-agnostic)
-- Form shows server-authoritative breakdown (subtotal, discount, shipping, total) before payment.
-- `POST /api/checkout` (nodejs runtime, rate-limited): Zod-validate, recompute every price server-side from `catalog.ts`, block OOS (409) and bad/expired/over-limit codes (400), create `pending` order via `getStore()`, return hosted payment URL.
-- Only provider webhooks mark orders `paid`, via idempotent `handlePaid()` (event-claim table + paid short-circuit; emails sent once). Success page only reads status; pixels fire `purchase` only on confirmed `paid`.
-- `lib/payments.ts`: `PaymentProvider` interface, `PAYMENT_PROVIDER=mock|stripe|dojo`. Mock 503s in production. Stripe test-mode only. Dojo never run live.
-- Fail closed: missing env vars refuse checkout. Never add payment-provider MCP.
+## Commerce rules (non-negotiable)
+- **The site never collects card numbers, expiry dates or CVVs.** Payment happens on the provider's hosted page. No exceptions.
+- Only a verified provider webhook may mark an order `paid`. Success pages read status; they never assume payment.
+- Fail closed: missing provider config must refuse checkout, never fall back to a simulated "approved" state.
+- Simulated/mock payments are dev-only, clearly labelled, and must be impossible in production.
+- Emails, pixels (`purchase`) and cart-clearing happen only after a confirmed `paid` status.
+- Order, customer and provider secrets never reach the client bundle.
+
+## Payments (Dojo)
+- Provider: Dojo payment intents + hosted payment link, sandbox credentials only.
+- API version and auth header format must match current Dojo docs (verify via Context7 before changing).
+- Webhook signature is `sha256=AA-BB-…` (uppercase hex, dash-separated) over the raw body. Always verify.
+- Webhook handling must be idempotent (event-claim table) and must not swallow real failures with a fake 200.
 
 ## Orders / email / secrets
-- `lib/orders.ts`: `OrderStore` (create, getById, markPaid, attachProviderRef, reserved, claimWebhookEvent, discount uses). Postgres via `@neondatabase/serverless` (fetch-based, portable) when `DATABASE_URL` set; console dev store fallback. Schema in `migrations/001_orders.sql`.
-- `lib/email.ts`: Resend via fetch (confirmation + owner new-order + contact). Triggered only by paid webhooks; dev logs without key.
-- Never read, print, or commit `.env`. `.env*` in `.gitignore`. Provide `.env.example`.
+- Orders: Postgres via `@neondatabase/serverless` when `DATABASE_URL` is set; in-memory dev fallback otherwise. Schema in `migrations/`.
+- Email: Resend via fetch. Without a key, log only — never throw during a webhook.
+- Never read, print or commit `.env*`. `.env.example` is the only env file in git.
 
-## SEO / pages / marketing
-- Pages: home, category, product, cart, checkout, success/cancel, shipping/returns/privacy/terms, contact, cookie consent. Cart/checkout/success/cancel/mock-pay are noindexed.
-- SEO: `sitemap.ts`, `robots.ts`, per-page metadata + OpenGraph (+ `opengraph-image`), Product JSON-LD, `not-found`/`error` pages.
-- `GET /feed.xml`: Merchant feed, one item per variant, prices/availability matching pages exactly.
-- GA4/Ads/Meta load only after cookie consent.
+## Pages / SEO
+- Pages: home, catalog, category, product, cart/drawer, checkout, success, cancel, trade account, about, colour match, contact, FAQ, delivery & returns, privacy, terms.
+- Every linked route must exist. No dead nav links, ever.
+- Per-page metadata, Product JSON-LD, sitemap, robots, OG image, 404 and error pages.
 
-## Tooling / quality gates
-- MCPs (pinned, no @latest, ONLY these): Context7, Playwright, GitHub, Next.js DevTools, shadcn. No payment MCP. Ask before installing anything else.
-- Skill: `frontend-design` from anthropics/skills.
-- `scripts/preflight.ts` runs before every build: fails on mock-in-production, missing env, missing policy pages, incomplete variants, secrets in client bundle.
-- Security: CSP + HSTS/nosniff/referrer/frame headers, rate limits on checkout + contact, Zod everywhere, webhook signature verify. `npm audit`: 9 high transitives accepted (opennext build tooling, pinned).
-- Portability: no fs writes, no platform APIs; Stripe routes pinned to nodejs runtime. `netlify.toml` + OpenNext Cloudflare (`open-next.config.ts`, `wrangler.jsonc`); both builds verified locally, never deploy without approval.
-- Done when: build (+preflight) passes; vitest + Playwright (mobile+desktop) pass; worker build passes. Finish with README manual TODOs.
+## Quality gates
+- `npm run build` must pass, plus preflight, vitest and Playwright (mobile + desktop).
+- Accessibility: keyboard reachable, focus trapped in modal/drawer, restored on close, labelled controls.
 - Before any git push, deploy, or real payment key use: ask first.
+
+## Done means
+- Build + preflight green, tests green, no dead links, no card fields, no secrets in the bundle, README go-live checklist updated.

@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CopyCat Hair Extensions
 
-## Getting Started
+Trade/wholesale storefront for salons and stylists: human hair extensions (injection tapes, prebonds, genius wefts, sew-ins) and lash trays (fairy, russian, classic, ezcurl in C & D curl). Next.js App Router + TypeScript + Tailwind, EUR pricing in minor units.
 
-First, run the development server:
+## Current status
+
+Working: home page, catalog with department/category/curl filters, product quick-view, cart drawer, checkout UI.
+
+**Not working yet — do not take this live:**
+
+- Checkout is a **simulation**. It collects card details in-page and shows a fake confirmation. No money moves, no order is stored, no email is sent.
+- Most navigation targets do not exist yet (`/trade-account`, `/about`, `/faq`, `/delivery`, `/privacy`, `/terms`, `/contact`, `/catalog/<category>`).
+- Products have no real photography; images are CSS gradients.
+- No provider webhook fulfilment, no order database, no emails, no analytics, no sitemap.
+
+The finish plan is in `AGENTS.md` and was agreed with the owner before this pass.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # never commit this file
+npm run dev                  # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/app/            routes (app router)
+src/app/api/        payment intent + provider webhook routes
+src/components/     catalog, cart, ui
+src/context/        cart state (localStorage)
+src/data/           products.ts = source of truth for catalog + prices
+public/             product imagery
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+See `.env.example`. Provider secrets are server-only. Anything the browser needs must be `NEXT_PUBLIC_*` and contain no secrets.
 
-To learn more about Next.js, take a look at the following resources:
+Without a Dojo key the app currently runs in a simulated sandbox mode — this is a placeholder to be replaced, not a feature.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Go-live checklist
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [ ] Replace the simulated checkout with Dojo hosted payments; no card fields in the app.
+- [ ] `DOJO_SECRET_KEY` + `DOJO_WEBHOOK_SECRET` (sandbox first, live only with owner approval).
+- [ ] `DATABASE_URL` set and `migrations/` applied; orders must survive a restart.
+- [ ] `RESEND_API_KEY`, `RESEND_FROM`, `OWNER_EMAIL` for order + contact email.
+- [ ] Real product photography and confirmed prices/stock from the owner.
+- [ ] Policy pages reviewed by the owner (company name, VAT number, address, support contact).
+- [ ] Confirm GBP: no sterling prices exist yet, so EUR only.
+- [ ] Analytics IDs, loaded only after cookie consent.
+- [ ] Build, preflight, vitest and Playwright all green.
+- [ ] Deploy target decided (Netlify or Cloudflare via OpenNext); never deploy without approval.
 
-## Deploy on Vercel
+## Owner TODOs
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Company legal details, VAT treatment, support email/phone, domain, socials, seasonal stock, and the shade-name to photo mapping.
