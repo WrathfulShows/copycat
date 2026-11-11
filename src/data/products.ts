@@ -691,6 +691,17 @@ export function productHref(product: Product): string {
   return `/catalog/${product.categoryId}/${productSlug(product)}`;
 }
 
+/**
+ * Default shade for a product's first render. Offset by catalogue position so a
+ * grid does not show the same reference photo on every card.
+ */
+export function defaultShadeFor(product: Product): ShadeId | null {
+  const ids = product.availableShades ?? [];
+  if (ids.length === 0) return null;
+  const index = products.findIndex((p) => p.id === product.id);
+  return ids[Math.max(index, 0) % ids.length];
+}
+
 export function getProductBySlug(categoryId: CategoryId, slug: string): Product | undefined {
   return products.find((p) => p.categoryId === categoryId && productSlug(p) === slug);
 }

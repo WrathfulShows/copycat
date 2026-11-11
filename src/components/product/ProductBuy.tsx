@@ -12,6 +12,7 @@ import {
   getShadeById,
   lengthOptions,
   productImage,
+  defaultShadeFor,
   PALETTE_IMAGE,
 } from '@/data/products';
 import ShadeSelector from '@/components/catalog/ShadeSelector';
@@ -25,9 +26,7 @@ interface ProductBuyProps {
 export default function ProductBuy({ product }: ProductBuyProps) {
   const { addItem, openCart } = useCart();
 
-  const [selectedShade, setSelectedShade] = useState<ShadeId | null>(
-    product.availableShades?.[0] ?? null
-  );
+  const [selectedShade, setSelectedShade] = useState<ShadeId | null>(defaultShadeFor(product));
   const [selectedLength, setSelectedLength] = useState<LengthInches | null>(
     product.availableLengths?.[0] ?? null
   );

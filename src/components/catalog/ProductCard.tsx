@@ -14,6 +14,7 @@ import {
   getCategoryById,
   productHref,
   productImage,
+  defaultShadeFor,
   lengthOptions,
 } from '@/data/products';
 import ShadeSelector from './ShadeSelector';
@@ -43,9 +44,7 @@ const BADGE_LABELS: Record<string, string> = {
 };
 
 export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
-  const [selectedShade, setSelectedShade] = useState<ShadeId | null>(
-    product.availableShades?.[0] ?? null
-  );
+  const [selectedShade, setSelectedShade] = useState<ShadeId | null>(defaultShadeFor(product));
   const [selectedLength, setSelectedLength] = useState<LengthInches | null>(
     product.availableLengths?.[0] ?? null
   );
