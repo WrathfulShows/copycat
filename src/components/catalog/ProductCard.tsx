@@ -213,7 +213,7 @@ export default function ProductCard({ product, onOpenModal, onAddToCart }: Produ
             </span>
             {hasLengths && selectedLength && (
               <span className="ml-1 text-xs text-stone-400 font-mono">
-                / {selectedLength}"
+                / {selectedLength}&Prime;
               </span>
             )}
             {hasCurls && selectedCurl && (

@@ -32,46 +32,56 @@ const BADGE_LABELS: Record<string, string> = {
 };
 
 export default function ProductModal({ product, onClose, onAddToCart }: ProductModalProps) {
-  const [selectedShade, setSelectedShade] = useState<ShadeId | null>(null);
-  const [selectedLength, setSelectedLength] = useState<LengthInches | null>(null);
-  const [selectedCurl, setSelectedCurl] = useState<LashCurl | null>(null);
+  if (!product) return null;
+  // Keyed so switching products remounts with fresh selections instead of
+  // syncing props to state inside an effect.
+  return (
+    <ProductModalContent
+      key={product.id}
+      product={product}
+      onClose={onClose}
+      onAddToCart={onAddToCart}
+    />
+  );
+}
+
+function ProductModalContent({
+  product,
+  onClose,
+  onAddToCart,
+}: ProductModalProps & { product: Product }) {
+  const [selectedShade, setSelectedShade] = useState<ShadeId | null>(
+    product.availableShades?.[0] ?? null
+  );
+  const [selectedLength, setSelectedLength] = useState<LengthInches | null>(
+    product.availableLengths?.[0] ?? null
+  );
+  const [selectedCurl, setSelectedCurl] = useState<LashCurl | null>(
+    product.availableCurls?.[0] ?? null
+  );
   const [added, setAdded] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Reset selections when product changes
   useEffect(() => {
-    if (product) {
-      setSelectedShade(product.availableShades?.[0] ?? null);
-      setSelectedLength(product.availableLengths?.[0] ?? null);
-      setSelectedCurl(product.availableCurls?.[0] ?? null);
-      setAdded(false);
-      setTimeout(() => closeRef.current?.focus(), 100);
-    }
-  }, [product]);
+    setTimeout(() => closeRef.current?.focus(), 100);
+  }, []);
 
   // Escape key
   useEffect(() => {
-    if (!product) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', handler);
     return () => document.removeEventListener('keydown', handler);
-  }, [product, onClose]);
+  }, [onClose]);
 
   // Body scroll lock
   useEffect(() => {
-    if (product) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [product]);
-
-  if (!product) return null;
+  }, []);
 
   const displayPrice = selectedLength
     ? getPriceForLength(product, selectedLength)
@@ -147,7 +157,7 @@ export default function ProductModal({ product, onClose, onAddToCart }: ProductM
               {formatPrice(displayPrice, product.currency)}
               {hasLengths && selectedLength && (
                 <span className="text-sm font-normal text-stone-400 font-mono ml-2">
-                  ({selectedLength}" Length)
+                  ({selectedLength}&Prime; Length)
                 </span>
               )}
               {hasCurls && selectedCurl && (

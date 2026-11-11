@@ -8,8 +8,8 @@
 - Currency is EUR, amounts always in minor units (cents). GBP is not priced yet — do not invent GBP prices.
 
 ## Stack
-- Next.js App Router, TypeScript, Tailwind. Node 20+ locally; target Node 22.
-- Target stack after the planned upgrade: Next 16, React 19, Tailwind 4. Do not add new deps pinned to Next 14 patterns.
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind 4 (CSS-first tokens in `src/app/globals.css`). Node 20+ locally; target Node 22.
+- ESLint 9 flat config (`npm run lint`). `npm run typecheck` for types.
 - No new dependency, MCP server or model provider without asking first.
 
 ## Source of truth
@@ -49,3 +49,13 @@
 
 ## Done means
 - Build + preflight green, tests green, no dead links, no card fields, no secrets in the bundle, README go-live checklist updated.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
