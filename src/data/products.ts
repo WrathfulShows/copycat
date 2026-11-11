@@ -36,6 +36,8 @@ export interface Shade {
   name: string;
   hex: string;
   description: string;
+  /** Real product photograph for this shade (white background, hanger shot). */
+  image: string;
 }
 
 export type LengthInches = 16 | 18 | 20 | 22 | 24;
@@ -82,7 +84,6 @@ export interface Product {
   badge?: 'bestseller' | 'new' | 'professional' | 'trade-exclusive';
   featured?: boolean;
   imageAlt: string;
-  imagePlaceholder: string;
 }
 
 // ─── Shade Catalogue ────────────────────────────────────────────────────────
@@ -93,60 +94,70 @@ export const shades: Shade[] = [
     name: 'Ebony #1',
     hex: '#110b08',
     description: 'Deepest jet black with cool undertones and brilliant shine',
+    image: '/shades/c1.webp',
   },
   {
     id: 'raven',
     name: 'Raven #1B',
     hex: '#1f1610',
     description: 'Natural soft black with subtle warm sheen',
+    image: '/shades/c1b.webp',
   },
   {
     id: 'dark-brown',
     name: 'Dark Brown #2',
     hex: '#2b1b12',
     description: 'Deep espresso brunette with multi-dimensional depth',
+    image: '/shades/c2.webp',
   },
   {
     id: 'chocolate-brown',
     name: 'Chocolate Brown #4',
     hex: '#3d2518',
     description: 'Rich warm cocoa with mahogany highlights',
+    image: '/shades/c4.webp',
   },
   {
     id: 'warm-auburn',
     name: 'Warm Auburn #33',
     hex: '#6e2b17',
     description: 'Vibrant copper chestnut with golden reflects',
+    image: '/shades/c10.webp',
   },
   {
     id: 'honey-blonde',
     name: 'Honey Blonde #18',
-    hex: '#c29759',
+    hex: '#a5825c',
     description: 'Warm golden wheat blonde with natural salon dimension',
+    image: '/shades/p10-60.webp',
   },
   {
     id: 'champagne-blonde',
     name: 'Champagne Blonde #22',
-    hex: '#d8b98b',
+    hex: '#ddc9a6',
     description: 'Neutral creamy beige blonde for luminous tone',
+    image: '/shades/c60a.webp',
   },
   {
     id: 'platinum',
     name: 'Pure Platinum #60',
-    hex: '#e8dcbe',
+    hex: '#ddd2bd',
     description: 'Clean Scandinavian icy blonde without yellow undertones',
+    image: '/shades/c60b.webp',
   },
   {
     id: 'balayage-caramel',
-    name: 'Caramel Melt Balayage',
-    hex: '#8a5933',
+    name: 'Caramel Balayage',
+    hex: '#a37b4e',
     description: 'Dark root melting gracefully into golden honey caramel tips',
+    image: '/shades/p8-16.webp',
   },
   {
     id: 'balayage-ash',
-    name: 'Smokey Ash Balayage',
-    hex: '#78695d',
-    description: 'Cool espresso root transitioning to icy Nordic ash',
+    name: 'Smokey Brown Blend',
+    hex: '#4a3a2c',
+    description: 'Cool espresso root transitioning into a soft smoky brunette',
+    image: '/shades/p4-8.webp',
   },
 ];
 
@@ -266,7 +277,6 @@ export const products: Product[] = [
     badge: 'bestseller',
     featured: true,
     imageAlt: 'Signature Injection Tape-In Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #2b1b12 0%, #d8b98b 60%, #110b08 100%)',
   },
   {
     id: 'ext-injection-tape-slim',
@@ -288,7 +298,6 @@ export const products: Product[] = [
     },
     badge: 'professional',
     imageAlt: 'Micro-Slim Injection Tape Hair',
-    imagePlaceholder: 'linear-gradient(135deg, #1f1610 0%, #c29759 80%)',
   },
 
   // 2. Prebonds
@@ -323,7 +332,6 @@ export const products: Product[] = [
     badge: 'bestseller',
     featured: true,
     imageAlt: 'Italian Keratin Flat-Tip Prebonds',
-    imagePlaceholder: 'linear-gradient(135deg, #3d2518 0%, #c29759 70%, #110b08 100%)',
   },
   {
     id: 'ext-prebonds-nano-tip',
@@ -345,7 +353,6 @@ export const products: Product[] = [
     },
     badge: 'trade-exclusive',
     imageAlt: 'Prebonded U-Tip Fusion Extensions',
-    imagePlaceholder: 'linear-gradient(135deg, #2b1b12 0%, #78695d 100%)',
   },
 
   // 3. Genius Wefts
@@ -380,7 +387,6 @@ export const products: Product[] = [
     badge: 'bestseller',
     featured: true,
     imageAlt: 'Ultra-Flat Seamless Genius Weft',
-    imagePlaceholder: 'linear-gradient(135deg, #110b08 0%, #e8dcbe 80%, #3d2518 100%)',
   },
   {
     id: 'ext-genius-weft-heavy',
@@ -402,7 +408,6 @@ export const products: Product[] = [
     },
     badge: 'new',
     imageAlt: 'Genius Weft Double-Density Edition',
-    imagePlaceholder: 'linear-gradient(135deg, #1f1610 0%, #8a5933 100%)',
   },
 
   // 4. Sew Ins
@@ -437,7 +442,6 @@ export const products: Product[] = [
     badge: 'professional',
     featured: true,
     imageAlt: 'Classic Machine Sew-In Weft',
-    imagePlaceholder: 'linear-gradient(135deg, #2b1b12 0%, #3d2518 50%, #d8b98b 100%)',
   },
   {
     id: 'ext-sew-in-hand-tied',
@@ -459,7 +463,6 @@ export const products: Product[] = [
     },
     badge: 'trade-exclusive',
     imageAlt: 'Artisan Hand-Tied Sew-In Wefts',
-    imagePlaceholder: 'linear-gradient(135deg, #110b08 0%, #c29759 100%)',
   },
 
   // =========================================================================
@@ -488,7 +491,6 @@ export const products: Product[] = [
     badge: 'bestseller',
     featured: true,
     imageAlt: 'Pro Fairy Wispy Lashes (C & D Curl)',
-    imagePlaceholder: 'linear-gradient(135deg, #18181b 0%, #3f3f46 60%, #a1a1aa 100%)',
   },
   {
     id: 'lash-fairy-matte-black',
@@ -510,7 +512,6 @@ export const products: Product[] = [
     },
     badge: 'new',
     imageAlt: 'Velvet Fairy Wispy Tray',
-    imagePlaceholder: 'linear-gradient(135deg, #09090b 0%, #27272a 100%)',
   },
 
   // 2. Russian Lashes
@@ -535,7 +536,6 @@ export const products: Product[] = [
     badge: 'bestseller',
     featured: true,
     imageAlt: 'Luxury Russian Volume Lashes (C & D Curl)',
-    imagePlaceholder: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #000000 100%)',
   },
   {
     id: 'lash-russian-mega',
@@ -557,7 +557,6 @@ export const products: Product[] = [
     },
     badge: 'professional',
     imageAlt: 'Mega Volume Russian Lash Tray',
-    imagePlaceholder: 'linear-gradient(135deg, #020617 0%, #0f172a 100%)',
   },
 
   // 3. Classic Lashes
@@ -582,7 +581,6 @@ export const products: Product[] = [
     badge: 'professional',
     featured: true,
     imageAlt: 'Signature Classic 1:1 Lashes (C & D Curl)',
-    imagePlaceholder: 'linear-gradient(135deg, #1c1917 0%, #292524 60%, #44403c 100%)',
   },
   {
     id: 'lash-classic-flat',
@@ -604,7 +602,6 @@ export const products: Product[] = [
     },
     badge: 'new',
     imageAlt: 'Cashmere Flat Split-Tip Classic Lashes',
-    imagePlaceholder: 'linear-gradient(135deg, #18181b 0%, #27272a 100%)',
   },
 
   // 4. Ezcurl Lashes
@@ -629,7 +626,6 @@ export const products: Product[] = [
     badge: 'bestseller',
     featured: true,
     imageAlt: 'Ezcurl Rapid Auto-Blooming Lashes (C & D Curl)',
-    imagePlaceholder: 'linear-gradient(135deg, #09090b 0%, #18181b 50%, #3f3f46 100%)',
   },
   {
     id: 'lash-ezcurl-express',
@@ -651,9 +647,57 @@ export const products: Product[] = [
     },
     badge: 'professional',
     imageAlt: 'Ezcurl Speed-Lash Salon Tray',
-    imagePlaceholder: 'linear-gradient(135deg, #111827 0%, #1f2937 100%)',
   },
 ];
+
+// ─── Imagery ────────────────────────────────────────────────────────────────
+
+/** The full-palette image shown as the second gallery item on hair products. */
+export const PALETTE_IMAGE = '/shades/palette.svg';
+
+/** Illustrative tray art for lash products until real photography exists. */
+export const LASH_ART: Record<LashCategory, string> = {
+  'fairy-lashes': '/lashes/fairy.svg',
+  'russian-lashes': '/lashes/russian.svg',
+  'classic-lashes': '/lashes/classic.svg',
+  'ezcurl-lashes': '/lashes/ezcurl.svg',
+};
+
+const FALLBACK_HAIR_IMAGE = '/shades/c2.webp';
+
+export function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+/** Stable URL segment for a product. Derived from the name, so keep names stable. */
+export function productSlug(product: Product): string {
+  return slugify(product.name);
+}
+
+/** Primary image for a product, honouring the selected shade when there is one. */
+export function productImage(product: Product, shadeId?: ShadeId | null): string {
+  if (product.department === 'lashes') {
+    return LASH_ART[product.categoryId as LashCategory] ?? LASH_ART['classic-lashes'];
+  }
+  const id = shadeId ?? product.availableShades?.[0];
+  return (id && getShadeById(id)?.image) || FALLBACK_HAIR_IMAGE;
+}
+
+/** Canonical, shareable product URL. */
+export function productHref(product: Product): string {
+  return `/catalog/${product.categoryId}/${productSlug(product)}`;
+}
+
+export function getProductBySlug(categoryId: CategoryId, slug: string): Product | undefined {
+  return products.find((p) => p.categoryId === categoryId && productSlug(p) === slug);
+}
+
+export function getCategoryBySlug(slug: string): Category | undefined {
+  return categories.find((c) => c.id === slug);
+}
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 

@@ -10,6 +10,14 @@ interface ShadeSelectorProps {
   compact?: boolean;
 }
 
+/** Perceived luminance < 0.5 means a dark swatch needing a light tick. */
+function isDark(hex: string): boolean {
+  const value = hex.replace('#', '');
+  if (value.length !== 6) return true;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.5;
+}
+
 export default function ShadeSelector({
   availableShades,
   selectedShade,
@@ -24,11 +32,11 @@ export default function ShadeSelector({
     <div className={compact ? 'space-y-1.5' : 'space-y-2.5'}>
       {!compact && (
         <div className="flex items-center justify-between">
-          <span className="font-display text-xs uppercase tracking-widest text-stone-500">
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-ash-500">
             Shade
           </span>
           {selectedShade && (
-            <span className="text-xs text-stone-600 italic">
+            <span className="text-xs italic text-ash-600">
               {getShadeById(selectedShade)?.name}
             </span>
           )}
@@ -46,11 +54,12 @@ export default function ShadeSelector({
               aria-label={`Select shade: ${shade.name}`}
               aria-pressed={isSelected}
               className={`
-                relative rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-700
+                relative rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-mocha-600 focus-visible:ring-offset-2
                 ${compact ? 'h-5 w-5' : 'h-6 w-6'}
-                ${isSelected
-                  ? 'ring-2 ring-offset-2 ring-amber-800 scale-110'
-                  : 'ring-1 ring-inset ring-black/10 hover:scale-110 hover:ring-2 hover:ring-offset-1 hover:ring-amber-600'
+                ${
+                  isSelected
+                    ? 'scale-110 ring-2 ring-mocha-700 ring-offset-2'
+                    : 'ring-1 ring-inset ring-black/10 hover:scale-110 hover:ring-2 hover:ring-mocha-400 hover:ring-offset-1'
                 }
               `}
               style={{ backgroundColor: shade.hex }}
@@ -60,20 +69,10 @@ export default function ShadeSelector({
                   className="absolute inset-0 flex items-center justify-center rounded-full"
                   aria-hidden="true"
                 >
-                  {/* tick — white for dark shades, dark for light shades */}
-                  <svg
-                    className="h-2.5 w-2.5"
-                    viewBox="0 0 10 10"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
+                  <svg className="h-2.5 w-2.5" viewBox="0 0 10 10" fill="none">
                     <path
                       d="M2 5.5L4 7.5L8 3"
-                      stroke={
-                        shade.hex < '#888888'
-                          ? 'rgba(255,255,255,0.9)'
-                          : 'rgba(0,0,0,0.7)'
-                      }
+                      stroke={isDark(shade.hex) ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.7)'}
                       strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -87,7 +86,7 @@ export default function ShadeSelector({
       </div>
 
       {!compact && selectedShade && (
-        <p className="text-xs text-stone-500 leading-relaxed">
+        <p className="text-xs leading-relaxed text-ash-500">
           {getShadeById(selectedShade)?.description}
         </p>
       )}
