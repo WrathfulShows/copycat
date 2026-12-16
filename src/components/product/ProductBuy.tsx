@@ -36,16 +36,19 @@ export default function ProductBuy({ product }: ProductBuyProps) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const isLash = product.department === 'lashes';
+  const isExtension = product.department === 'extensions';
   const hasShades = Boolean(product.availableShades?.length);
   const hasLengths = Boolean(product.availableLengths?.length);
   const hasCurls = Boolean(product.availableCurls?.length);
 
   const images = useMemo(() => {
     const primary = productImage(product, selectedShade);
-    const gallery = isLash ? [primary] : [primary, PALETTE_IMAGE];
+    const extras = product.gallery ?? [];
+    const gallery = isExtension
+      ? [primary, ...extras, PALETTE_IMAGE]
+      : [primary, ...extras];
     return Array.from(new Set(gallery));
-  }, [product, selectedShade, isLash]);
+  }, [product, selectedShade, isExtension]);
 
   const [activeImage, setActiveImage] = useState(0);
   const safeActive = Math.min(activeImage, images.length - 1);
@@ -91,7 +94,7 @@ export default function ProductBuy({ product }: ProductBuyProps) {
             fill
             loading="eager"
             sizes="(min-width: 1024px) 45vw, 100vw"
-            className={isLash ? 'object-contain p-10' : 'object-cover'}
+            className={isExtension ? 'object-cover' : 'object-contain p-10'}
           />
         </div>
 
@@ -113,7 +116,7 @@ export default function ProductBuy({ product }: ProductBuyProps) {
                   fill
                   loading="eager"
                   sizes="64px"
-                  className={isLash || index === 1 ? 'object-contain p-1' : 'object-cover'}
+                  className={!isExtension || index > 0 ? 'object-contain p-1' : 'object-cover'}
                 />
               </button>
             ))}

@@ -18,7 +18,7 @@ import {
 import ProductCard from '@/components/catalog/ProductCard';
 import CategoryFilter from '@/components/catalog/CategoryFilter';
 import { useCart } from '@/context/CartContext';
-import { Sparkles, Layers, Search, ArrowLeft } from 'lucide-react';
+import { Sparkles, Layers, Search, ArrowLeft, Wrench } from 'lucide-react';
 
 interface CatalogViewProps {
   initialDepartment?: Department | 'all';
@@ -100,7 +100,7 @@ export default function CatalogView({ initialDepartment = 'all' }: CatalogViewPr
   };
 
   const category = selectedCategory === 'all' ? undefined : getCategoryById(selectedCategory);
-  const showCurlFilter = selectedDepartment !== 'extensions';
+  const showCurlFilter = selectedDepartment === 'all' || selectedDepartment === 'lashes';
 
   return (
     <div className="min-h-screen bg-ivory pb-24">
@@ -166,6 +166,19 @@ export default function CatalogView({ initialDepartment = 'all' }: CatalogViewPr
               }`}
             >
               <Sparkles size={14} /> Eyelash Trays
+            </button>
+            <button
+              onClick={() => {
+                setSelectedDepartment('accessories');
+                setSelectedCategory('all');
+              }}
+              className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                selectedDepartment === 'accessories'
+                  ? 'bg-ash-900 text-ivory'
+                  : 'border border-mocha-200 bg-white text-ash-700 hover:border-ash-900'
+              }`}
+            >
+              <Wrench size={14} /> Tools &amp; Supplies
             </button>
           </div>
 

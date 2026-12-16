@@ -2,7 +2,7 @@
 
 ## Brand
 - Name: CopyCat Hair Extensions. Trade/wholesale supplier to salons and stylists in Ireland & the UK.
-- Products: human hair extensions (injection tapes, prebonds, genius wefts, sew-ins) and lashes (fairy, russian, classic, ezcurl in C & D curl).
+- Products: human hair extensions (injection tapes, prebonds, genius wefts, sew-ins), lashes (fairy, russian, classic, ezcurl in C & D curl) and salon tools & supplies (hair tools, nano rings, lash tools).
 - Layout inspiration ONLY from solosalonsupplies.ie and similar trade suppliers. Never copy their text, images or branding.
 - Palette: ivory / mocha / ash (see `tailwind.config.js`). Display font Cormorant Garamond, body font Jost.
 - Currency is EUR, amounts always in minor units (cents). GBP is not priced yet — do not invent GBP prices.
@@ -15,7 +15,7 @@
 ## Source of truth
 - `src/data/products.ts` is the ONLY source of truth for products, variants, shades, lengths, curls and prices.
 - Prices are server-recomputed on checkout from this file. Never trust a price sent by the browser.
-- Product imagery lives in `public/shades/`, `public/lashes/`. Every product/shade must resolve to a real image file.
+- Product imagery lives in `public/shades/` (shade reference photos) and `public/products/` (lash trays, salon supplies and detail shots). Every product/shade must resolve to a real image file, and `src/data/products.test.ts` fails on missing or orphaned images.
 - Free shipping threshold and shipping rates are config, not literals in components.
 
 ## Commerce rules (non-negotiable)
@@ -62,3 +62,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

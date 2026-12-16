@@ -28,6 +28,7 @@ const USP = [
 
 const hairCategories = categories.filter((c) => c.department === 'extensions');
 const lashCategories = categories.filter((c) => c.department === 'lashes');
+const supplyCategories = categories.filter((c) => c.department === 'accessories');
 
 const featured = products.filter((p) => p.featured).slice(0, 4);
 
@@ -126,6 +127,33 @@ export default function HomePage() {
             })}
           </div>
 
+          {/* Supplies strip */}
+          <div className="mt-4 border border-mocha-200 bg-white p-8">
+            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="section-eyebrow mb-2">Tools &amp; Supplies</p>
+                <h3 className="font-display text-2xl font-light text-ash-900">
+                  Salon essentials, all in one place
+                </h3>
+                <p className="mt-2 max-w-xl text-sm font-light leading-relaxed text-ash-500">
+                  Pliers, heat connectors, keratin, tapes, preloaded nano rings, adhesives and
+                  tweezers to keep the chair moving.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {supplyCategories.map((category) => (
+                  <Link
+                    key={category.id}
+                    href={`/catalog/${category.id}`}
+                    className="border border-mocha-200 px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-ash-700 transition-colors hover:border-ash-900 hover:text-ash-900"
+                  >
+                    {category.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {/* Lash strip */}
           <div className="mt-4 border border-mocha-200 bg-white p-8">
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
@@ -188,7 +216,7 @@ export default function HomePage() {
                         fill
                         sizes="(min-width: 768px) 25vw, 50vw"
                         className={`transition-transform duration-700 group-hover:scale-[1.03] ${
-                          product.department === 'lashes' ? 'object-contain p-6' : 'object-cover'
+                          product.department !== 'extensions' ? 'object-contain p-6' : 'object-cover'
                         }`}
                       />
                     </div>

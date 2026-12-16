@@ -12,8 +12,12 @@ const lashLinks = categories
   .filter((c) => c.department === 'lashes')
   .map((c) => ({ label: c.name, href: `/catalog/${c.id}` }));
 
+const supplyLinks = categories
+  .filter((c) => c.department === 'accessories')
+  .map((c) => ({ label: c.name, href: `/catalog/${c.id}` }));
+
 const FOOTER_LINKS: Record<string, { label: string; href: string }[]> = {
-  Shop: [...hairLinks, ...lashLinks],
+  Shop: [...hairLinks, ...lashLinks, ...supplyLinks],
   'Trade Account': [
     { label: 'Apply for Trade Account', href: '/trade-account' },
     { label: 'Colour Matching', href: '/colour-match' },

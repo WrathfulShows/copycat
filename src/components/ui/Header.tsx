@@ -14,9 +14,14 @@ const lashLinks = categories
   .filter((c) => c.department === 'lashes')
   .map((c) => ({ label: c.name, href: `/catalog/${c.id}` }));
 
+const supplyLinks = categories
+  .filter((c) => c.department === 'accessories')
+  .map((c) => ({ label: c.name, href: `/catalog/${c.id}` }));
+
 const NAV_LINKS = [
   { label: 'Hair Extensions', href: '/catalog', submenu: extensionLinks },
   { label: 'Lashes', href: '/catalog?department=lashes', submenu: lashLinks },
+  { label: 'Tools & Supplies', href: '/catalog?department=accessories', submenu: supplyLinks },
   { label: 'Colour Match', href: '/colour-match' },
   { label: 'Trade Account', href: '/trade-account' },
   { label: 'About', href: '/about' },
@@ -49,7 +54,7 @@ export default function Header() {
           <div className="flex h-16 items-center justify-between md:h-20">
             {/* Mobile menu toggle */}
             <button
-              className="p-2 text-ash-700 transition-colors hover:text-ash-900 md:hidden"
+              className="p-2 text-ash-700 transition-colors hover:text-ash-900 xl:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
@@ -60,16 +65,16 @@ export default function Header() {
             {/* Logo */}
             <Link
               href="/"
-              className="header-logo absolute left-1/2 -translate-x-1/2 whitespace-nowrap md:static md:translate-x-0"
+              className="header-logo absolute left-1/2 -translate-x-1/2 whitespace-nowrap xl:static xl:translate-x-0"
             >
               Copy<span>Cat</span>
-              <span className="ml-0 block text-xs font-light uppercase tracking-widest2 text-ash-500 md:ml-2 md:inline">
+              <span className="ml-0 block text-xs font-light uppercase tracking-widest2 text-ash-500 xl:ml-2 xl:inline">
                 Hair Extensions
               </span>
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+            <nav className="hidden items-center gap-3 xl:flex xl:gap-5 2xl:gap-7" aria-label="Main">
               {NAV_LINKS.map((link) => (
                 <div
                   key={link.label}
@@ -79,13 +84,13 @@ export default function Header() {
                 >
                   <Link
                     href={link.href}
-                    className={`nav-link flex items-center gap-1 ${link.submenu ? 'pr-1' : ''}`}
+                    className={`nav-link flex items-center gap-1 whitespace-nowrap ${link.submenu ? 'pr-1' : ''}`}
                   >
                     {link.label}
                   </Link>
 
                   {link.submenu && openDropdown === link.label && (
-                    <div className="absolute left-0 top-full z-50 mt-2 w-52 border border-mocha-200 bg-ivory py-2 shadow-lg">
+                    <div className="absolute left-0 top-full z-50 mt-2 w-60 border border-mocha-200 bg-ivory py-2 shadow-lg">
                       {link.submenu.map((sub) => (
                         <Link
                           key={sub.label}
@@ -106,7 +111,7 @@ export default function Header() {
             <div className="flex items-center gap-3">
               <Link
                 href="/trade-account"
-                className="hidden p-2 text-ash-600 transition-colors hover:text-ash-900 md:block"
+                className="hidden p-2 text-ash-600 transition-colors hover:text-ash-900 xl:block"
                 aria-label="Trade account"
               >
                 <User size={18} />
@@ -128,7 +133,7 @@ export default function Header() {
 
         {/* Mobile nav drawer */}
         {mobileOpen && (
-          <div className="space-y-4 border-t border-mocha-200 bg-ivory px-4 py-6 md:hidden">
+          <div className="space-y-4 border-t border-mocha-200 bg-ivory px-4 py-6 xl:hidden">
             {NAV_LINKS.map((link) => (
               <div key={link.label}>
                 <Link

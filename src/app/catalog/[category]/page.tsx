@@ -49,6 +49,11 @@ export default async function CategoryPage({
     (c) => c.department === category.department && c.id !== category.id
   );
   const isLashes = category.department === 'lashes';
+  const departmentLabel = isLashes
+    ? 'Eyelash Trays'
+    : category.department === 'accessories'
+      ? 'Tools & Supplies'
+      : 'Hair Extensions';
 
   return (
     <div className="min-h-screen bg-ivory pb-24">
@@ -61,7 +66,7 @@ export default async function CategoryPage({
             <ArrowLeft size={14} /> All products
           </Link>
           <p className="section-eyebrow text-mocha-300">
-            {isLashes ? 'Eyelash Trays' : 'Hair Extensions'}
+            {departmentLabel}
           </p>
           <h1 className="mt-2 font-display text-4xl font-light tracking-tight text-ivory sm:text-5xl">
             {category.name}
@@ -90,7 +95,7 @@ export default async function CategoryPage({
         {siblings.length > 0 && (
           <div className="mt-16 border-t border-mocha-200 pt-8">
             <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-widest text-ash-500">
-              Also in {isLashes ? 'lashes' : 'hair extensions'}
+              Also in {departmentLabel.toLowerCase()}
             </h2>
             <div className="flex flex-wrap gap-2">
               {siblings.map((sibling) => (

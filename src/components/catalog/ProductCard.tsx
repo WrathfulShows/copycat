@@ -59,7 +59,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
   const hasLengths = Boolean(product.availableLengths?.length);
   const hasShades = Boolean(product.availableShades?.length);
   const hasCurls = Boolean(product.availableCurls?.length);
-  const isLash = product.department === 'lashes';
+  const isExtension = product.department === 'extensions';
   const category = getCategoryById(product.categoryId);
   const href = productHref(product);
 
@@ -76,7 +76,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
           fill
           sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 90vw"
           className={`transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
-            isLash ? 'object-contain p-10' : 'object-cover'
+            isExtension ? 'object-cover' : 'object-contain p-10'
           }`}
         />
 

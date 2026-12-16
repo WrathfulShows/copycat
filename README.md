@@ -1,10 +1,10 @@
 # CopyCat Hair Extensions
 
-Trade/wholesale storefront for salons and stylists: human hair extensions (injection tapes, prebonds, genius wefts, sew-ins) and lash trays (fairy, russian, classic, ezcurl in C & D curl). Next.js App Router + TypeScript + Tailwind, EUR pricing in minor units.
+Trade/wholesale storefront for salons and stylists: human hair extensions (injection tapes, prebonds, genius wefts, sew-ins), lash trays (fairy, russian, classic, ezcurl in C & D curl) and salon tools & supplies. Next.js App Router + TypeScript + Tailwind, EUR pricing in minor units.
 
 ## Current status
 
-Working: home page, catalogue with department/category/curl filters, category and product pages, cart drawer, hosted-checkout plumbing, order status page, verified Dojo webhook, transactional email hooks.
+Working: home page, catalogue with department/category/curl filters, category and product pages, cart drawer, hosted-checkout plumbing, order status page, verified Dojo webhook, transactional email hooks. Product imagery uses the supplied CopyCat photographs for hair, lashes and salon supplies.
 
 **Not working yet — do not take this live:**
 
@@ -13,7 +13,6 @@ Working: home page, catalogue with department/category/curl filters, category an
 - Emails log instead of sending until `RESEND_API_KEY` is set.
 - Cookie consent and analytics loading are built; with no `NEXT_PUBLIC_GA_MEASUREMENT_ID` set, no third-party script loads at all.
 - Legal pages (privacy, terms) and company details are pre-launch drafts that need owner review.
-- Lash tray images are illustrative SVG artwork, not photographs of the physical trays.
 
 The finish plan is in `AGENTS.md` and was agreed with the owner before this pass.
 
@@ -69,7 +68,8 @@ Checkout is real infrastructure but not live until sandbox keys are configured: 
 - [ ] Provision the production database and apply the migration; run the Postgres contract test against it.
 - [ ] Test a sandbox card end to end and confirm the success page settles only on the webhook.
 - [ ] `RESEND_API_KEY`, `RESEND_FROM`, `OWNER_EMAIL` for order + contact email.
-- [ ] Real product photography and confirmed prices/stock from the owner.
+- [x] Real product photography mapped for every shade, lash tray and salon supply.
+- [ ] Owner confirms the proposed accessory prices and stock levels.
 - [ ] Policy pages reviewed by the owner (company name, VAT number, address, support contact).
 - [ ] Confirm GBP: no sterling prices exist yet, so EUR only.
 - [ ] `NEXT_PUBLIC_GA_MEASUREMENT_ID` (GA4). Analytics loads only after a visitor accepts; the purchase event fires only on a webhook-confirmed paid order.
@@ -78,4 +78,4 @@ Checkout is real infrastructure but not live until sandbox keys are configured: 
 
 ## Owner TODOs
 
-Company legal details, VAT treatment, support email/phone, domain, socials and seasonal stock. Shades are named by their reference photo codes (`#1`, `#1b`, `#4-8`, …); four photos (`c6`, `p6-24`, `p18-18s`, `cc-copper`) are in `public/shades` but not yet sold.
+Company legal details, VAT treatment, support email/phone, domain, socials and seasonal stock. Shades are named by their reference photo codes (`#1`, `#1b`, `#4-8`, …). Every photo in `public/shades` and `public/products` is attached to a product; `src/data/products.test.ts` fails if an image is missing or orphaned.
